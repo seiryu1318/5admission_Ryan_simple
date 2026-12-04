@@ -5112,6 +5112,79 @@ body #appHome #results .result-row .detail-button {
   }
 }
 </style>
+<style id="simple-five-v53-compact-header">
+@media (min-width: 1320px) {
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] {
+    grid-template-columns: var(--sidebar-rail) minmax(0, min(665px, 100%)) fit-content(390px) minmax(262px, 1fr);
+    grid-template-areas:
+      "sidebar search controls brand"
+      "sidebar legend legend legend"
+      "sidebar results results results"
+      "sidebar footer footer footer";
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .header-tools {
+    align-self: stretch;
+    align-items: flex-start !important;
+    justify-self: stretch;
+    width: 100%;
+    border-radius: 12px 0 0 12px !important;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .header-tools > :is(.university-search-cluster, .year-picker-wrap, .header-actions) {
+    min-height: 58px;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .university-search-cluster {
+    flex: 1 1 auto;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .year-picker-wrap {
+    flex: 0 0 148px;
+    width: 148px;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .year-picker-wrap #yearPicker {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] > .control-card {
+    align-self: stretch;
+    display: flex;
+    align-items: flex-start;
+    padding: 5px 10px;
+    margin-inline-start: calc(-1 * var(--dashboard-spacing));
+    width: calc(100% + var(--dashboard-spacing));
+    max-width: none;
+    min-height: 54px;
+    border-radius: 0 12px 12px 0 !important;
+    background: var(--surface-rail) !important;
+    box-shadow: none !important;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] > .control-card > .control-row {
+    min-width: 0;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .score-zone :is(#filterToggle, .score-box) {
+    grid-row: 1;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .score-zone :is(#schoolPassOnlyWrap, #activeFilters) {
+    grid-column: 1 / -1;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .score-zone #activeFilters {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] > .plot-legend-bar {
+    margin-block-start: -4px;
+  }
+}
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
