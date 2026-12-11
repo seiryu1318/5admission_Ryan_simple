@@ -5997,6 +5997,21 @@ body #filterPopover.open #filterApply::after {
 }
 
 </style>
+<style id="simple-five-v65-icons">
+
+@media(max-width:800px){
+#detailDialog :is(.minimum-summary,.minimum-detail-entry-head,.minimum-detail-entry-summary,.minimum-detail-source,.minimum-detail-qualifier-label,.minimum-detail-qualifiers li),
+#detailDialog :is(.minimum-detail-entry-head,.minimum-detail-source,.minimum-detail-qualifiers) :is(a,span,strong,small){font-size:14px;line-height:1.6;}
+#detailDialog .minimum-detail-entry-text{font-size:16px;line-height:1.6;}
+#detailDialog :is(.minimum-detail-entry-head,.minimum-detail-entry-text,.minimum-detail-source,.minimum-detail-qualifier-label,.minimum-detail-qualifiers li),
+#detailDialog .minimum-detail-source *{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;height:auto;}
+#detailDialog .minimum-detail-qualifiers{grid-template-columns:minmax(0,1fr);gap:4px;}
+#detailDialog .minimum-summary[data-minimum-detail-panel]{max-height:none;overflow:visible;}
+}
+
+body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,.scope-tabs,.category-tabs,.scope-tab,.category-tab,.main-tab){border-radius:0!important;}
+
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
