@@ -2106,7 +2106,7 @@
       box-shadow: 0 0 0 2px rgba(117, 242, 200, .16), 0 0 9px rgba(117, 242, 200, .72);
     }
     .university-exact-toggle.automatic::after {
-      content: " · 자동";
+      content: " (자동)";
       color: #e5faff;
       font-size: 9px;
       font-weight: 900;
@@ -2199,7 +2199,7 @@
       font-size: 10px;
       line-height: 1.45;
     }
-    .minimum-detail-qualifiers li::before { content: "· "; color: #65d9ff; }
+    .minimum-detail-qualifiers li::before { content: none; color: #65d9ff; }
     .minimum-summary[data-minimum-detail-panel] {
       display: block;
       max-height: min(46vh, 390px);
@@ -5596,6 +5596,9 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
 }
 
 </style>
+<style id="simple-five-v57-icons">
+@media (min-width: 1320px) { body #appHome[data-sidebar-active] .dashboard-sidebar-slot > .dashboard-sidebar { position: fixed; top: 10px; } }
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -5747,9 +5750,9 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
       </aside>
     </section>
 
-    <section class="dashboard-criteria" aria-label="모집단위·전형유형">
+    <section class="dashboard-criteria" aria-label="모집단위 / 전형유형">
       <input class="mobile-criteria-toggle" id="mobileCriteriaToggle" type="checkbox">
-      <label class="mobile-criteria-label" for="mobileCriteriaToggle"><span>모집단위·전형유형</span></label>
+      <label class="mobile-criteria-label" for="mobileCriteriaToggle"><span>모집단위 / 전형유형</span></label>
       <div class="scope-row">
         <span class="scope-label" id="scopeTabsLabel">모집단위</span>
         <div class="scope-tabs" role="tablist" aria-labelledby="scopeTabsLabel">
@@ -6202,7 +6205,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
           activeMinimumInfo.setAttribute('aria-expanded', 'false');
         }
         activeMinimumInfo = anchor;
-        minimumOverlay.querySelector('.minimum-overlay-title').textContent = model.short + ' 상세';
+        minimumOverlay.querySelector('.minimum-overlay-title').textContent = displayText(model.short) + ' 상세';
         renderMinimumTooltipModel(minimumOverlay.querySelector('.minimum-overlay-body'), model, { context: 'tooltip' });
         anchor.classList.add('open');
         anchor.setAttribute('aria-expanded', 'true');
@@ -6250,6 +6253,8 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
       const posNumber = value => Math.max(0, Math.min(100, ((Number(value) - 1) / 4) * 100));
       const pos = value => `${posNumber(value)}%`;
       const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+      const displayText = value => String(value ?? "").replace(/\s*[\u00b7\u30fb\u318d]\s*/gu, " / ");
+      const escapeDisplay = value => escapeHtml(displayText(value));
       const sourceLabel = () => '공식';
 
       const universityAliasMap = new Map(universityAliases.map(([from, to]) => [String(from).normalize('NFKC').replace(/\s+/g, ''), to]));
@@ -6466,7 +6471,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
 
       function yearSummaryHtml(model) {
         const label = model.exact === model.text ? model.text : `${model.text}; ${model.exact}`;
-        return `<span class="year-summary" title="${escapeHtml(model.exact)}" aria-label="${escapeHtml(label)}">${escapeHtml(model.text)}</span>`;
+        return `<span class="year-summary" title="${escapeDisplay(model.exact)}" aria-label="${escapeDisplay(label)}">${escapeDisplay(model.text)}</span>`;
       }
 
       function metricField(metric) {
@@ -7138,7 +7143,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
       function appendMinimumText(parent, tagName, className, text) {
         const element = document.createElement(tagName);
         if (className) element.className = className;
-        element.textContent = text;
+        element.textContent = displayText(text);
         parent.appendChild(element);
         return element;
       }
@@ -7203,7 +7208,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
 
       function toast(message, duration = 2400) {
         clearTimeout(toastTimer);
-        $('toast').textContent = message;
+        $('toast').textContent = displayText(message);
         $('toast').classList.add('show');
         toastTimer = setTimeout(() => $('toast').classList.remove('show'), duration);
       }
@@ -7351,7 +7356,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
         if (!kind) return '';
         const label = kind === 'university' ? '대학 자체 환산등급'
           : '대학 자체 환산등급이 확인된 학년도: ' + years.map(year => `${year}학년도`).join(', ');
-        return `<span class="university-converted-badge" data-basis="${kind}" role="img" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 5h11m-3-3 3 3-3 3M14 11H3m3-3-3 3 3 3"/></svg></span>`;
+        return `<span class="university-converted-badge" data-basis="${kind}" role="img" title="${escapeDisplay(label)}" aria-label="${escapeDisplay(label)}"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 5h11m-3-3 3 3-3 3M14 11H3m3-3-3 3 3 3"/></svg></span>`;
       }
 
       function aggregateGradeBasisV22(row, metric) {
@@ -7405,13 +7410,13 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
           const range = width > .05 ? `<span class="year-segment" style="--lane:${item.baseline}px;--range-start:${first.x}%;--range-width:${width}%;--series-color:${item.color}"></span>` : '';
           return range + item.points.map(point => {
             const metric = presentationMetricLabel(point.metric).text;
-            const basis = item.universityConvertedMetrics.includes(point.metric) ? ' · 대학 자체 환산등급 기준' : '';
+            const basis = item.universityConvertedMetrics.includes(point.metric) ? ' / 대학 자체 환산등급 기준' : '';
             const title = `${item.year}학년도 ${metric} ${point.value.toFixed(2)}등급${basis}`;
             const align = point.x < 28 ? 'start' : point.x > 72 ? 'end' : 'center';
             return `<button class="cutoff-point ${modalCutoffMarkerKindV22(point.metric)}" type="button"
               data-metric="${escapeHtml(metric)}" data-year="${item.year}" data-value="${point.value}" data-tip-align="${align}"
               style="--lane:${point.lane}px;--point:${point.x}%;--series-color:${item.color}"
-              data-tip="${escapeHtml(title)}" aria-label="${escapeHtml(title)}"></button>`;
+              data-tip="${escapeDisplay(title)}" aria-label="${escapeDisplay(title)}"></button>`;
           }).join('');
         }).join('');
       }
@@ -7446,7 +7451,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
         const metricPointText = metricPoints.map(point => `${presentationMetricLabel(point.metric).text} ${point.value.toFixed(2)}등급`).join(', ');
         const metricPointHtml = metricPoints.map(point => {
           const label = `${presentationMetricLabel(point.metric).text} ${point.value.toFixed(2)}등급`;
-          return `<span class="cutoff-marker ${point.kind}" style="--point:${posNumber(point.value)}%" role="img" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}"></span>`;
+          return `<span class="cutoff-marker ${point.kind}" style="--point:${posNumber(point.value)}%" role="img" aria-label="${escapeDisplay(label)}" title="${escapeDisplay(label)}"></span>`;
         }).join('');
         const schoolRangeHtml = schoolStats ? schoolRangeMarkup(schoolStats) : '';
         const rangeStart = range ? Math.min(posNumber(range.start), posNumber(range.end)) : gradePosition;
@@ -7455,8 +7460,8 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
         return `
           <article class="result-row" data-row-id="${row.id}" tabindex="0" style="--grade:${gradePosition}%;--range-end:${range ? posNumber(range.end) : gradePosition}%;--range-start:${rangeStart}%;--range-width:${rangeWidth}%;--my:${myPosition}%;--gap-start:${Math.min(gradePosition, myPosition)}%;--gap-width:${Math.abs(gradePosition - myPosition)}%">
             <div class="identity">
-              <div class="university">${escapeHtml(canonicalCampusDisplay(row.university))}</div>
-              <div class="department">${escapeHtml(row.department)}</div>
+              <div class="university">${escapeDisplay(canonicalCampusDisplay(row.university))}</div>
+              <div class="department">${escapeDisplay(row.department)}</div>
             </div>
             <div class="plot" aria-label="${metricPointText || (Number.isFinite(grade) ? `입결 ${grade.toFixed(2)}등급` : essayLabel || unavailableReason(row))}${state.score ? `, 내 성적 ${state.score.toFixed(2)}등급` : ''}">
               <div class="plot-rail">
@@ -7469,14 +7474,14 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
             </div>
             ${schoolStats ? `<div class="school-count school-support-count" aria-label="지원 건수 ${schoolStats.applications}건">${schoolStats.applications}건</div><div class="school-count school-accepted-count" aria-label="합격 건수 ${schoolStats.accepted}건">${schoolStats.accepted}건</div>` : ''}
             <div class="grade-cell">
-              ${Number.isFinite(grade) ? `<span class="grade-label ${metricPresentation.kind}">${escapeHtml(metricPresentation.text)}</span>${convertedIcon ? '<wbr><span class="converted-grade-amount">' : ''}<span class="grade-value">${grade.toFixed(2)}</span><span class="grade-unit">등급</span>${convertedIcon}${convertedIcon ? '</span>' : ''}` : essayLabel ? `<span class="essay-fullscore">${essayLabel}</span>` : `<span class="grade-unavailable"><span>미공개</span><small class="grade-unavailable-reason">${escapeHtml(unpublishedReason(row))}</small></span>`}
+              ${Number.isFinite(grade) ? `<span class="grade-label ${metricPresentation.kind}">${escapeDisplay(metricPresentation.text)}</span>${convertedIcon ? '<wbr><span class="converted-grade-amount">' : ''}<span class="grade-value">${grade.toFixed(2)}</span><span class="grade-unit">등급</span>${convertedIcon}${convertedIcon ? '</span>' : ''}` : essayLabel ? `<span class="essay-fullscore">${essayLabel}</span>` : `<span class="grade-unavailable"><span>미공개</span><small class="grade-unavailable-reason">${escapeDisplay(unpublishedReason(row))}</small></span>`}
             </div>
             <div class="admission">
-              <div class="admission-name">${escapeHtml(displayAdmissionLabel(row.admission))}</div>
-              <div class="year">${yearSummaryHtml(schoolStats ? schoolYearLabelModel(schoolStats.years) : rowYearLabelModel(row))} <span class="year-region">${escapeHtml(row.region)}</span> ${newLabel}</div>
+              <div class="admission-name">${escapeDisplay(displayAdmissionLabel(row.admission))}</div>
+              <div class="year">${yearSummaryHtml(schoolStats ? schoolYearLabelModel(schoolStats.years) : rowYearLabelModel(row))} <span class="year-region">${escapeDisplay(row.region)}</span> ${newLabel}</div>
             </div>
             <div class="minimum">
-              ${minInfo ? `<span class="minimum-label"><span class="minimum-label-text">${escapeHtml(minInfo.short)}</span>${minInfo.showDetails ? `<button class="minimum-info" type="button" aria-label="수능최저 상세 설명 보기" aria-expanded="false" aria-controls="minimumOverlay" aria-describedby="minimumOverlay" data-minimum-row-id="${escapeHtml(row.id)}">?</button>` : ''}</span>${minInfo.reasonSummary ? `<small class="minimum-unpublished-reason">${escapeHtml(minInfo.reasonSummary)}</small>` : ''}` : '<span class="minimum-label"><span class="minimum-label-text">확인 필요</span></span>'}
+              ${minInfo ? `<span class="minimum-label"><span class="minimum-label-text">${escapeDisplay(minInfo.short)}</span>${minInfo.showDetails ? `<button class="minimum-info" type="button" aria-label="수능최저 상세 설명 보기" aria-expanded="false" aria-controls="minimumOverlay" aria-describedby="minimumOverlay" data-minimum-row-id="${escapeHtml(row.id)}">?</button>` : ''}</span>${minInfo.reasonSummary ? `<small class="minimum-unpublished-reason">${escapeDisplay(minInfo.reasonSummary)}</small>` : ''}` : '<span class="minimum-label"><span class="minimum-label-text">확인 필요</span></span>'}
             </div>
           </article>`;
       }
@@ -7572,7 +7577,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
             ? `<button type="button" class="more-button school-latest-year" data-school-latest-year="${latestSchoolYear}">${latestSchoolYear}학년도 본교 사례 보기</button>` : '';
           const alternative = state.universityQuery ? alternativeUniversityView(false) : null;
           const otherResults = alternative
-            ? `<button type="button" class="more-button school-latest-year" data-university-results-view>다른 모집단위·전형에서 보기</button>` : '';
+            ? `<button type="button" class="more-button school-latest-year" data-university-results-view>다른 모집단위 / 전형에서 보기</button>` : '';
           const exactHint = state.universityExact && state.universityQuery && !exactUniversityKeys.has(exactUniversityKey(state.universityQuery))
             ? `<button type="button" class="more-button school-latest-year" data-university-partial>대학명 부분 검색</button>` : '';
           results.innerHTML = `<div class="empty-state"><div><strong>${emptyTitle}</strong>${emptyHelp}${yearAction}${otherResults}${exactHint}</div></div>`;
@@ -7590,7 +7595,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
             <section class="group ${open ? 'open' : ''} ${group.contract ? 'contract' : ''}" data-group="${group.id}">
               <button class="group-toggle" id="group-toggle-${group.id}" type="button" data-toggle-group="${group.id}" aria-controls="group-panel-${group.id}" aria-expanded="${open}">
                 <span class="symbol" aria-hidden="true">${groupIconV48(group.id)}</span>
-                <span class="group-name">${group.name}</span>
+                <span class="group-name">${escapeDisplay(group.name)}</span>
                 <span class="chevron" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="m6 9 6 6 6-6"/></svg>
                 </span>
@@ -7672,7 +7677,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
         $('filterCount').classList.toggle('show', labels.length > 0);
         const activeFilters = $('activeFilters');
         activeFilters.hidden = labels.length === 0;
-        activeFilters.innerHTML = labels.length ? labels.slice(0, 4).map(label => `<span class="filter-chip">${escapeHtml(label)}</span>`).join('') : '';
+        activeFilters.innerHTML = labels.length ? labels.slice(0, 4).map(label => `<span class="filter-chip">${escapeDisplay(label)}</span>`).join('') : '';
       }
 
       function applyFilters() {
@@ -7791,7 +7796,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
           if (series.length && series.every(item => item.availabilityLabel === '논술 100%')) return '<div class="unpublished-notice"><strong>논술 100%</strong></div>';
           const reasons = [...new Set(series.map(item => item.unpublishedReason).filter(Boolean))];
           const reason = reasons.length > 1 ? '연도별 미공개 사유 상이' : reasons[0] || '공식 성적 자료 확인되지 않음';
-          return `<div class="unpublished-notice"><strong>미공개</strong><small>${escapeHtml(reason)}</small></div>`;
+          return `<div class="unpublished-notice"><strong>미공개</strong><small>${escapeDisplay(reason)}</small></div>`;
         }
         const layout = layoutModalCutoffsV22(available);
         return `${modalMetricLegendV22(available)}<div class="modal-scale official-multi-cutoff-scale" style="--my:${pos(state.score ?? 1)};--cutoff-scale-height:${layout.height}px">
@@ -7808,12 +7813,12 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
           const year = `${item.year}학년도`;
           if (!item.points.length) {
             const status = item.availabilityLabel === '논술 100%' ? '<span>논술 100%</span>'
-              : `<span class="unpublished-series"><b>미공개</b><small>${escapeHtml(item.unpublishedReason)}</small></span>`;
+              : `<span class="unpublished-series"><b>미공개</b><small>${escapeDisplay(item.unpublishedReason)}</small></span>`;
             return `<div class="cutoff-summary-row cutoff-summary-row-unpublished"><strong>${year}</strong>${status}</div>`;
           }
           const sourcePoints = new Map(item.sourcePoints.map(point => [point.metric, point.value]));
           const entries = item.points.map(point => {
-            const label = escapeHtml(presentationMetricLabel(point.metric).text);
+            const label = escapeDisplay(presentationMetricLabel(point.metric).text);
             const source = sourcePoints.get(point.metric);
             const icon = item.universityConvertedMetrics.includes(point.metric) ? gradeBasisIconV22('university') : '';
             const original = Number.isFinite(source) ? source.toFixed(2) : '—';
@@ -7839,8 +7844,8 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
         const convertedIcon = schoolStats || !Number.isFinite(grade) ? '' : aggregateGradeBasisIconV22(row);
         const series = schoolStats ? [] : detailSeries(row);
         $('modalKicker').textContent = `${sourceLabel()} ${row.category}`;
-        $('modalTitle').textContent = canonicalCampusDisplay(row.university);
-        $('modalDept').textContent = `${row.department}  ${row.admission}`;
+        $('modalTitle').textContent = displayText(canonicalCampusDisplay(row.university));
+        $('modalDept').textContent = displayText(`${row.department}  ${displayAdmissionLabel(row.admission)}`);
         let related = (rowsByCampus.get(campusIdentityKey(row.university)) || [])
           .filter(item => item.group === row.group && item.source === state.source && item.id !== row.id)
           .map(item => eligibleAdmissionViewV48(item,selectedYears(),state.filters))
@@ -7856,7 +7861,7 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
           <div class="modal-tags">
             <span class="modal-tag">${yearSummaryHtml(schoolStats ? schoolYearLabelModel(schoolStats.years) : rowYearLabelModel(row))}</span>
             ${row.newVerified ? `<span class="modal-tag">${row.introducedYear}학년도 신설</span>` : ''}
-            <span class="modal-tag">${escapeHtml(competitionLabel(row))}</span>
+            <span class="modal-tag">${escapeDisplay(competitionLabel(row))}</span>
             ${schoolStats ? `<span class="modal-tag">지원 ${schoolStats.applications}건</span><span class="modal-tag">합격 ${schoolStats.accepted}건</span>` : ''}
           </div>
           <div class="modal-chart">
@@ -7865,9 +7870,9 @@ body.mobile-edition #appHome[data-simple-dashboard] :is(#viewReset,#universityEx
           </div>
           ${minInfo?.showDetails ? `<div class="related-title">수능최저학력기준</div>
           <div class="minimum-summary" data-minimum-detail-panel></div>` : ''}
-          <div class="related-title">${escapeHtml(canonicalCampusDisplay(row.university))}의 같은 계열 입시결과</div>
+          <div class="related-title">${escapeDisplay(canonicalCampusDisplay(row.university))}의 같은 계열 입시결과</div>
           <div class="related-list">
-            ${related.length ? related.map(item => { const itemStats = state.source === 'school' ? schoolCaseStats(item) : null; const value = itemStats ? itemStats.applicantAverage : displayGrade(item); const label = essayDisplayLabel(item); return `<div class="related-item"><span>${escapeHtml(displayAdmissionLabel(item.admission))} ${escapeHtml(item.department)}</span><strong>${Number.isFinite(value) ? `${value.toFixed(2)}등급${itemStats ? '' : aggregateGradeBasisIconV22(item)}` : label || availabilityLabel(item)}</strong></div>`; }).join('') : '<div class="related-item"><span>다른 결과가 없습니다.</span><strong>—</strong></div>'}
+            ${related.length ? related.map(item => { const itemStats = state.source === 'school' ? schoolCaseStats(item) : null; const value = itemStats ? itemStats.applicantAverage : displayGrade(item); const label = essayDisplayLabel(item); return `<div class="related-item"><span>${escapeDisplay(displayAdmissionLabel(item.admission))} ${escapeDisplay(item.department)}</span><strong>${Number.isFinite(value) ? `${value.toFixed(2)}등급${itemStats ? '' : aggregateGradeBasisIconV22(item)}` : label || availabilityLabel(item)}</strong></div>`; }).join('') : '<div class="related-item"><span>다른 결과가 없습니다.</span><strong>—</strong></div>'}
           </div>`;
         const minimumPanel = $('modalBody').querySelector('[data-minimum-detail-panel]');
         if (minimumPanel && minInfo?.showDetails) renderMinimumTooltipModel(minimumPanel, minInfo, { context: 'dialog' });
