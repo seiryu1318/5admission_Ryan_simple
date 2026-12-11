@@ -5934,6 +5934,25 @@ body #filterPopover.open #filterApply::after {
 <style id="simple-five-v61-icons">
 #detailDialog .cutoff-summary-table thead th:first-child, #detailDialog .cutoff-summary-table tbody th[scope="row"] { text-align: center; padding-inline: 3px; }
 </style>
+<style id="simple-five-v62-icons">
+
+#detailDialog .cutoff-summary-table :is(thead th, tbody th[scope="row"], tbody td) {
+  text-align: center;
+  padding-inline: 3px;
+}
+#detailDialog .cutoff-summary-table .cutoff-nine-value {
+  display: inline-block;
+  position: relative;
+}
+#detailDialog .cutoff-summary-table .cutoff-nine-value > .university-converted-badge {
+  position: absolute;
+  inset-inline-start: calc(100% + .2em);
+  inset-block-start: 50%;
+  margin: 0;
+  transform: translateY(-50%);
+}
+
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -8269,7 +8288,7 @@ body #filterPopover.open #filterApply::after {
             const source = sourcePoints.get(point.metric);
             const icon = item.universityConvertedMetrics.includes(point.metric) ? gradeBasisIconV22('university') : '';
             const original = Number.isFinite(source) ? source.toFixed(2) : '—';
-            return `<tr><th scope="row">${label}</th><td class="cutoff-five">${point.value.toFixed(2)}</td><td class="cutoff-nine">${original}${icon}</td></tr>`;
+            return `<tr><th scope="row">${label}</th><td class="cutoff-five">${point.value.toFixed(2)}</td><td class="cutoff-nine"><span class="cutoff-nine-value">${original}${icon}</span></td></tr>`;
           }).join('');
           return `<div class="cutoff-summary-row"><table class="cutoff-summary-table">
             <caption>${year}</caption>
