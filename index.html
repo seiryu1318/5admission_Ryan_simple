@@ -5778,6 +5778,27 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
 }
 
 </style>
+<style id="simple-five-v59-icons">
+
+body #filterPopover .filter-grid .field.admission-unit-field,
+body.mobile-edition #filterPopover .filter-grid .field.admission-unit-field {
+  grid-column: 1 / -1 !important;
+}
+body #filterPopover #filterKeyword {
+  min-height: 52px;
+  font-size: 15px !important;
+}
+body #filterPopover .check-pill:has(#excludeRegionalDoctor:disabled) {
+  cursor: default;
+}
+body #filterPopover .doctor-filter-note {
+  display: block;
+  color: #bad5e4;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -5877,12 +5898,10 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
             <label for="filterField">계열 구분</label>
             <select id="filterField">
               <option value="">전체 계열</option>
+              <option value="scope:humanities">인문</option>
+              <option value="scope:natural">자연</option>
               <option value="scope:medical">의약학</option>
-              <option value="group:N">자연과학</option><option value="group:B">생명/환경</option>
-              <option value="group:G">공학</option><option value="group:I">IT/첨단</option>
-              <option value="group:H">인문/사회</option><option value="group:L">어문/문화</option>
-              <option value="group:E">경영/경제</option><option value="scope:contract">계약학과</option>
-              <option value="scope:arts">예체능</option><option value="scope:integrated">통합/전 모집단위</option>
+              <option value="scope:arts">예체능</option>
             </select>
           </div>
           <div class="field">
@@ -5903,7 +5922,7 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
               <option value="적용">적용</option><option value="미적용">미적용</option>
             </select>
           </div>
-          <div class="field wide">
+          <div class="field wide admission-unit-field">
             <label for="filterKeyword">대학 모집단위</label>
             <input id="filterKeyword" type="search" placeholder="예: 의예과">
           </div>
@@ -5919,7 +5938,7 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
         </div>
         <div class="checks" role="group" aria-label="전형 제외 조건">
           <label class="check-pill"><input id="excludeRegional" type="checkbox"> 지역인재 제외</label>
-          <label class="check-pill"><input id="excludeRegionalDoctor" type="checkbox"> 지역의사제 제외</label>
+          <label class="check-pill"><input id="excludeRegionalDoctor" type="checkbox"><span>지역의사제 제외 <small id="regionalDoctorNote" class="doctor-filter-note" hidden>2027학년도부터</small></span></label>
           <label class="check-pill"><input id="excludeWomen" type="checkbox"> 여대 제외</label>
         </div>
         <div class="filter-actions">
@@ -7487,7 +7506,7 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
             if (!fieldKind) return false;
           }
           if (f.admission && !row.admission.includes(f.admission)) return false;
-          if (f.excludeWomen && /여자대학교/.test(row.university)) return false;
+          if (f.excludeWomen && /여(?:자)?대(?:학(?:교)?)?(?=$|\()/u.test(canonicalCampusDisplay(row.university))) return false;
           if (keywordNeedle && !keywordTextV48(row).includes(keywordNeedle)) return false;
           return true;
         });
@@ -7801,7 +7820,7 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
       function setScope(scope) {
         viewChosen.scope = true;
         draft.scope = scope;
-        if (scope === 'integrated' && draft.filters.field) {
+        if (draft.filters.field && draft.filters.field !== 'scope:' + scope) {
           draft.filters.field = '';
           $('filterField').value = '';
         }
@@ -7810,7 +7829,18 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
 
       function toggleFilters(open) {
         const next = typeof open === 'boolean' ? open : !$('filterPopover').classList.contains('open');
-        if (next) $('filterCategory').value = draft.category;
+        if (next) {
+          for (const [key, control] of Object.entries(filterControls)) {
+            if (control.type === 'checkbox') control.checked = Boolean(draft.filters[key]);
+            else control.value = draft.filters[key] || '';
+          }
+          $('filterCategory').value = draft.category;
+          const available = selectedYears().some(year => year >= 2027);
+          filterControls.excludeRegionalDoctor.disabled = !available;
+          $('regionalDoctorNote').hidden = available;
+          if (!available) filterControls.excludeRegionalDoctor.checked = false;
+          setPendingCutoff(draft.filters.cutoff);
+        }
         const useMobileSheet = MOBILE || window.innerWidth <= 780;
         if (useMobileSheet && $('filterPopover').parentElement !== document.body) document.body.appendChild($('filterPopover'));
         if (!useMobileSheet && $('filterPopover').parentElement !== filterHome) filterHome.appendChild($('filterPopover'));
@@ -7828,21 +7858,35 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
         excludeRegional: $('excludeRegional'), excludeRegionalDoctor: $('excludeRegionalDoctor'), excludeWomen: $('excludeWomen')
       };
 
+      let pendingCutoff = 'priority';
+      function setPendingCutoff(value) {
+        pendingCutoff = value || 'priority';
+        document.querySelectorAll('[data-cutoff]').forEach(button => {
+          const active = button.dataset.cutoff === pendingCutoff;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      }
+
       function readFilters() {
-        if (filterControls.field.value === 'scope:integrated') {
+        const field = filterControls.field.value;
+        if (field && draft.scope !== field.slice(6)) {
+          draft.scope = field.slice(6);
+          viewChosen.scope = true;
+        } else if (!field && draft.filters.field) {
           draft.scope = 'integrated';
-          filterControls.field.value = '';
+          viewChosen.scope = true;
         }
         draft.filters = {
           region: filterControls.region.value,
           band: filterControls.band.value,
-          field: filterControls.field.value,
+          field,
           admission: filterControls.admission.value,
           minimum: filterControls.minimum.value,
           keyword: filterControls.keyword.value.trim(),
-          cutoff: draft.filters.cutoff || 'priority',
+          cutoff: pendingCutoff,
           excludeRegional: filterControls.excludeRegional.checked,
-          excludeRegionalDoctor: filterControls.excludeRegionalDoctor.checked,
+          excludeRegionalDoctor: !filterControls.excludeRegionalDoctor.disabled && filterControls.excludeRegionalDoctor.checked,
           excludeWomen: filterControls.excludeWomen.checked
         };
       }
@@ -7861,7 +7905,7 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
 
       function applyFilters() {
         const category = $('filterCategory').value;
-        viewChosen.category = true;
+        if (draft.category !== category) viewChosen.category = true;
         draft.category = category;
         readFilters();
         queueDraft(false);
@@ -7875,9 +7919,7 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
           else control.value = '';
         });
         $('filterCategory').value = draft.category;
-        draft.filters.cutoff = 'priority';
-        readFilters();
-        queueDraft(false);
+        setPendingCutoff('priority');
       }
 
       function resetView() {
@@ -8064,8 +8106,7 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
       document.querySelectorAll('.scope-tab').forEach(button => button.addEventListener('click', () => setScope(button.dataset.scope)));
       document.querySelectorAll('.category-tab').forEach(button => button.addEventListener('click', () => setCategory(button.dataset.category)));
       document.querySelectorAll('[data-cutoff]').forEach(button => button.addEventListener('click', () => {
-        draft.filters.cutoff = button.dataset.cutoff;
-        queueDraft(false);
+        setPendingCutoff(button.dataset.cutoff);
       }));
       $('yearPicker').addEventListener('change', event => { draft.yearMode = event.target.value; queueDraft(false); });
       const universityInput = $('universitySearch');
@@ -8133,13 +8174,6 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
       $('filterScrim').addEventListener('click', () => toggleFilters(false));
       $('filterApply').addEventListener('click', applyFilters);
       $('filterReset').addEventListener('click', resetFilters);
-      ['filterRegion','filterBand','filterField','filterAdmission','filterMinimum','excludeRegional','excludeRegionalDoctor','excludeWomen'].forEach(id => {
-        $(id).addEventListener('change', () => { readFilters(); queueDraft(); });
-      });
-      $('filterKeyword').addEventListener('input', () => {
-        clearTimeout(filterInputTimer);
-        filterInputTimer = setTimeout(() => { readFilters(); queueDraft(); }, MOBILE ? 0 : 120);
-      });
       $('myScore').addEventListener('input', () => updateScore(false));
       $('scoreClear').addEventListener('click', () => { $('myScore').value = ''; updateScore(true); $('myScore').focus(); });
       $('modalClose').addEventListener('click', () => dialog.close());
@@ -8224,6 +8258,18 @@ body.mobile-edition #appHome .topbar .brand-mark { max-width: 32px; max-height: 
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && minimumOverlay.classList.contains('open')) { event.preventDefault(); hideMinimumOverlay(); return; }
         if (event.key === 'Escape' && $('filterPopover').classList.contains('open')) { event.preventDefault(); toggleFilters(false); }
+        if (event.key === 'Tab' && $('filterPopover').classList.contains('open')) {
+          const panel = $('filterPopover');
+          const targets = [...panel.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled)')]
+            .filter(element => element.getClientRects().length && getComputedStyle(element).visibility === 'visible');
+          const first = targets[0], last = targets.at(-1);
+          if (!first) return;
+          if (!panel.contains(document.activeElement) ||
+              (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+          }
+        }
       });
 
       $('universityOptions').innerHTML = canonicalUniversityOptions.sort((a, b) => a.localeCompare(b, 'ko')).map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
