@@ -5293,6 +5293,88 @@ body.mobile-edition #appHome .header-actions {
 }
 
 </style>
+<style id="simple-five-v55-icons">
+
+@media (max-width: 780px) {
+  body #appHome[data-simple-dashboard] .header-tools {
+    --search-control-height: 46px;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+
+  body #appHome[data-simple-dashboard] .university-search-cluster {
+    display: contents !important;
+  }
+
+  body #appHome[data-simple-dashboard] .university-search {
+    grid-area: 1 / 1 / 2 / -1 !important;
+    min-width: 0;
+    min-height: 46px;
+    border-radius: 8px !important;
+    background: var(--surface-panel, #102a40) !important;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools #universityExact {
+    grid-area: 2 / 1 / 3 / 2 !important;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools .year-picker-wrap {
+    grid-area: 2 / 2 / 3 / 3 !important;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools .header-actions {
+    grid-area: 2 / 3 / 3 / 4 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools :is(.year-picker-wrap, .header-actions) {
+    min-width: 0 !important;
+    min-height: 46px !important;
+    overflow: visible;
+    border: 0 !important;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools :is(#universityExact, #yearPicker, #viewReset) {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding-inline: 4px !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: #1a3b53 !important;
+    color: #eef8ff !important;
+    font-size: 12px !important;
+    font-weight: 850;
+    gap: 4px;
+    box-shadow: none !important;
+    text-shadow: none;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools #yearPicker {
+    padding-inline: 5px 21px !important;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools #universityExact[aria-pressed="true"] {
+    background: #2b5668 !important;
+  }
+
+  body #appHome[data-simple-dashboard] .header-tools :is(#universityExact, #yearPicker, #viewReset):focus-visible {
+    outline: 2px solid #a6ebf5 !important;
+    outline-offset: -2px;
+  }
+}
+
+@media (max-width: 780px) and (hover: hover) {
+  body #appHome[data-simple-dashboard] .header-tools :is(#universityExact, #yearPicker, #viewReset):hover {
+    background: #2b5668 !important;
+  }
+}
+
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
