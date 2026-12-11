@@ -6057,6 +6057,14 @@ body #appHome .main-tabs button.main-tab:focus-visible{outline:2px solid #b8f2ff
 body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,.scope-tabs,.category-tabs,.scope-tab,.category-tab,.main-tab){border-radius:0!important;}
 
 </style>
+<style id="simple-five-v69-icons">
+body #filterPopover[role=dialog] :is(#cutoffField button.cutoff-button,.checks .check-pill:has(:is(#excludeRegional,#excludeRegionalDoctor,#excludeWomen)),select:is(#filterRegion,#filterBand,#filterField,#filterCategory,#filterAdmission,#filterMinimum),input#filterKeyword):hover{background:#29455c!important;color:#edf6ff!important;}
+body #filterPopover[role=dialog] :is(#cutoffField button.cutoff-button,.checks .check-pill:has(:is(#excludeRegional,#excludeRegionalDoctor,#excludeWomen)),select:is(#filterRegion,#filterBand,#filterField,#filterCategory,#filterAdmission,#filterMinimum),input#filterKeyword):is(.active,[aria-pressed="true"],:has(input:checked),:has(option:checked:not([value=""])),input#filterKeyword:not(:placeholder-shown)){background:#267182!important;color:#fff!important;}
+body #filterPopover[role=dialog] input#filterKeyword:not(:placeholder-shown){background:#267182!important;color:#fff!important;}
+
+body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,.scope-tabs,.category-tabs,.scope-tab,.category-tab,.main-tab){border-radius:0!important;}
+
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
