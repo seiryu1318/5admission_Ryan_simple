@@ -5953,6 +5953,41 @@ body #filterPopover.open #filterApply::after {
 }
 
 </style>
+<style id="simple-five-v63-icons">
+
+#detailDialog .cutoff-summary-list {
+  --cutoff-metric-width: 30%;
+  --cutoff-score-width: 35%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  min-inline-size: 0;
+}
+#detailDialog .cutoff-summary-row {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+#detailDialog .cutoff-summary-table {
+  table-layout: fixed;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+#detailDialog .cutoff-summary-table .cutoff-column-metric { width: var(--cutoff-metric-width); }
+#detailDialog .cutoff-summary-table .cutoff-column-score { width: var(--cutoff-score-width); }
+#detailDialog .cutoff-summary-table :is(thead th:first-child, thead th:nth-child(n + 2), tbody th) {
+  width: auto;
+}
+#detailDialog .cutoff-summary-table tbody :is(th[scope="row"],td) {
+  vertical-align: top;
+  line-height: 22px;
+}
+#detailDialog .cutoff-summary-table tbody th[scope="row"] {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -8291,7 +8326,7 @@ body #filterPopover.open #filterApply::after {
             return `<tr><th scope="row">${label}</th><td class="cutoff-five">${point.value.toFixed(2)}</td><td class="cutoff-nine"><span class="cutoff-nine-value">${original}${icon}</span></td></tr>`;
           }).join('');
           return `<div class="cutoff-summary-row"><table class="cutoff-summary-table">
-            <caption>${year}</caption>
+            <caption>${year}</caption><colgroup><col class="cutoff-column-metric"><col class="cutoff-column-score"><col class="cutoff-column-score"></colgroup>
             <thead><tr><th scope="col">지표</th><th scope="col">5등급 환산</th><th scope="col">9등급 기준</th></tr></thead>
             <tbody>${entries}</tbody>
           </table></div>`;
