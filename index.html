@@ -5799,6 +5799,138 @@ body #filterPopover .doctor-filter-note {
 }
 
 </style>
+<style id="simple-five-v60-icons">
+
+body.mobile-edition #appHome[data-simple-dashboard] .control-card .score-zone {
+  display: grid !important;
+  grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr) !important;
+  align-items: stretch;
+  gap: 6px !important;
+  width: 100%;
+}
+body.mobile-edition #appHome[data-simple-dashboard] .score-zone #filterToggle {
+  grid-column: 1;
+  justify-self: stretch;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center;
+}
+body.mobile-edition #appHome[data-simple-dashboard] .score-zone .score-box {
+  grid-column: 2;
+  display: grid !important;
+  grid-template-columns: auto minmax(28px,120px) auto !important;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  width: auto !important;
+  max-width: none;
+  min-height: 44px;
+  min-width: 0;
+  padding-inline: clamp(4px, 1.3vw, 12px);
+  gap: clamp(4px, 1vw, 10px);
+  border-radius: 10px;
+  background: rgba(93, 160, 198, .11);
+}
+body.mobile-edition #appHome[data-simple-dashboard] .score-zone .score-box #myScore { width: 100% !important; }
+body.mobile-edition #appHome[data-simple-dashboard] .score-zone :is(#activeFilters,.school-pass-control) { grid-column: 1 / -1; }
+
+@media (max-width: 1319px) {
+
+body:not(.mobile-edition) #appHome[data-simple-dashboard] .control-card .score-zone {
+  display: grid !important;
+  grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr) !important;
+  align-items: stretch;
+  gap: 6px !important;
+  width: 100%;
+}
+body:not(.mobile-edition) #appHome[data-simple-dashboard] .score-zone #filterToggle {
+  grid-column: 1;
+  justify-self: stretch;
+  width: 100% !important;
+  min-width: 0 !important;
+  justify-content: center;
+}
+body:not(.mobile-edition) #appHome[data-simple-dashboard] .score-zone .score-box {
+  grid-column: 2;
+  display: grid !important;
+  grid-template-columns: auto minmax(28px,120px) auto !important;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  width: auto !important;
+  max-width: none;
+  min-height: 44px;
+  min-width: 0;
+  padding-inline: clamp(4px, 1.3vw, 12px);
+  gap: clamp(4px, 1vw, 10px);
+  border-radius: 10px;
+  background: rgba(93, 160, 198, .11);
+}
+body:not(.mobile-edition) #appHome[data-simple-dashboard] .score-zone .score-box #myScore { width: 100% !important; }
+body:not(.mobile-edition) #appHome[data-simple-dashboard] .score-zone :is(#activeFilters,.school-pass-control) { grid-column: 1 / -1; }
+
+}
+
+body #appHome[data-simple-dashboard] .mobile-criteria-label {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px !important;
+}
+body #appHome[data-simple-dashboard] .mobile-criteria-label::after {
+  content: "열기";
+  color: #9bdfed;
+  font-size: 11px;
+  flex: 0 0 auto;
+}
+body #appHome[data-simple-dashboard] .mobile-criteria-toggle:checked + .mobile-criteria-label::after {
+  content: "접기";
+}
+body #appHome .criteria-current {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+body #appHome .criteria-current > span {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+}
+body #appHome .criteria-current small { color: #a7c3d4; font-size: 10px; line-height: 1.15; }
+body #appHome .criteria-current strong {
+  font-size: 12px;
+  color: #f0f9ff;
+  word-break: keep-all;
+  white-space: normal;
+}
+body #filterPopover #filterApply {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(99, 230, 211, .36) !important;
+}
+body #filterPopover.open #filterApply::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.78) 49%, transparent 75%);
+  animation: apply-filter-glint 1.4s ease-out 2 both;
+}
+@keyframes apply-filter-glint {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(110%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body #filterPopover.open #filterApply::after { animation: none; display: none; }
+}
+
+</style>
+<link rel="preload" as="fetch" href="./admission-medical-first-v60-c51792ff876fdf53054fcb20246c128ec2d1d5561e49ac5359448e5138dcecef.bin" crossorigin="anonymous">
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -5950,7 +6082,7 @@ body #filterPopover .doctor-filter-note {
 
     <section class="dashboard-criteria" aria-label="모집단위 / 전형유형">
       <input class="mobile-criteria-toggle" id="mobileCriteriaToggle" type="checkbox">
-      <label class="mobile-criteria-label" for="mobileCriteriaToggle"><span>모집단위 / 전형유형</span></label>
+      <label class="mobile-criteria-label" for="mobileCriteriaToggle"><span class="criteria-current"><span><small>모집단위</small><strong id="currentScope">의치한약수</strong></span><span><small>전형</small><strong id="currentCategory">교과</strong></span></span></label>
       <div class="scope-row">
         <span class="scope-label" id="scopeTabsLabel">모집단위</span>
         <div class="scope-tabs" role="tablist" aria-labelledby="scopeTabsLabel">
@@ -6101,27 +6233,41 @@ body #filterPopover .doctor-filter-note {
   'use strict';
   const status = document.getElementById('publicDataStatus');
   const home = document.getElementById('appHome');
-  const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), 45000);
+  const [firstPayload, fullPayload] = [{"url":"./admission-medical-first-v60-c51792ff876fdf53054fcb20246c128ec2d1d5561e49ac5359448e5138dcecef.bin","bytes":2913483,"sha256":"e5fd446af642fa530ea954d2b6ab6eceec68c153949cbc42af33fd550c9b4318"},{"url":"./admission-runtime-v51-f162a39ab6641c5b4530587a8c862e76a30b2a001e45906903e102d1ef7ecd23.bin","bytes":117327540,"sha256":"2eed4ca29ed56611e64f76234a9fa46dfd7ea58c81dd83bb4dfdd93bbd579295"}];
+  async function fetchVerifiedDataset(asset) {
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), 45000);
+    try {
+      const response = await fetch(asset.url, {
+        signal:abort.signal, cache:'force-cache', credentials:'same-origin'
+      });
+      if (!response.ok || !response.body) throw new Error('runtime fetch');
+      let length = 0;
+      const stream = response.body.pipeThrough(new DecompressionStream('gzip')).pipeThrough(new TransformStream({
+        transform(chunk, output) {
+          length += chunk.byteLength;
+          if (length > asset.bytes) throw new Error('runtime length');
+          output.enqueue(chunk);
+        }
+      }));
+      const bytes = await new Response(stream).arrayBuffer();
+      if (bytes.byteLength !== asset.bytes) throw new Error('runtime length');
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+      if (digest !== asset.sha256) throw new Error('runtime digest');
+      return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    } finally { clearTimeout(timeout); }
+  }
+
+  let fullyLoaded = false;
+  let initialDataset;
   try {
     if (!window.crypto?.subtle || typeof DecompressionStream !== 'function') throw new Error('runtime features');
-    const response = await fetch("./admission-runtime-v51-f162a39ab6641c5b4530587a8c862e76a30b2a001e45906903e102d1ef7ecd23.bin", { signal: abort.signal, cache: 'default', credentials: 'same-origin' });
-    if (!response.ok || !response.body) throw new Error('runtime fetch');
-    const expectedBytes = 117327540;
-    let received = 0;
-    const limited = response.body.pipeThrough(new DecompressionStream('gzip')).pipeThrough(new TransformStream({
-      transform(chunk, output) {
-        received += chunk.byteLength;
-        if (received > expectedBytes) throw new Error('runtime length');
-        output.enqueue(chunk);
-      },
-    }));
-    const bytes = await new Response(limited).arrayBuffer();
-    if (bytes.byteLength !== expectedBytes) throw new Error('runtime length');
-    const hash = await window.crypto.subtle.digest('SHA-256', bytes);
-    const digest = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
-    if (digest !== "2eed4ca29ed56611e64f76234a9fa46dfd7ea58c81dd83bb4dfdd93bbd579295") throw new Error('runtime digest');
-    document.getElementById('runtime-data-v46').textContent = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    try { initialDataset = await fetchVerifiedDataset(firstPayload); }
+    catch {
+      initialDataset = await fetchVerifiedDataset(fullPayload);
+      fullyLoaded = true;
+    }
     home.inert = false;
 (() => {
       'use strict';
@@ -6161,40 +6307,22 @@ body #filterPopover .doctor-filter-note {
       };
 
       const universityConvertedByRowV22 = JSON.parse(document.getElementById('university-converted-v22').textContent).rows;
-      const verifiedData = JSON.parse(document.getElementById('runtime-data-v46').textContent);
+      const verifiedData = initialDataset;
       performance.mark('haneye-index-start');
-      const schoolYearDataV21 = JSON.parse(document.getElementById('school-year-data-v21').textContent);
       const officialRowByIdV21 = new Map();
-      for (const row of verifiedData.rows) {
-        if (row.source === 'official') officialRowByIdV21.set(String(row.id), row);
+      let minimumSourceV22, minimumExactV24, minimumExactRecordsV24, rows;
+
+      function setPublicRows(dataset) {
+        officialRowByIdV21.clear();
+        ({minimumSourceV22,minimumExactV24}=dataset);
+        minimumExactRecordsV24=new Set(Object.values(minimumExactV24).flatMap(years=>Object.values(years)));
+        rows=dataset.rows.map(row=>{
+          officialRowByIdV21.set(String(row.id),row);
+          const supplemental=minimumSourceV22[row.id], exact=minimumExactV24[row.id];
+          return supplemental || exact ? {...row,minimumByYear:{...row.minimumByYear,...supplemental,...exact}} : row;
+        });
       }
-      const minimumSourceV22 = verifiedData.minimumSourceV22;
-      const minimumExactV24 = verifiedData.minimumExactV24;
-      const minimumExactRecordsV24 = new Set(Object.values(minimumExactV24)
-        .flatMap(years => Object.values(years)));
-      const rows = verifiedData.rows.map(row => {
-        if (row.source !== 'school') {
-          const supplemental = minimumSourceV22[row.id];
-          const exact = minimumExactV24[row.id];
-          return supplemental || exact
-            ? { ...row, minimumByYear: { ...row.minimumByYear, ...supplemental, ...exact } } : row;
-        }
-        const binding = schoolYearDataV21.cases[String(row.id)];
-        if (!binding || !row.history?.[binding.sourceYear] || binding.admissionYear !== binding.sourceYear + 1) {
-          throw new Error('본교 사례 학년도 연결을 확인할 수 없습니다.');
-        }
-        const year = binding.admissionYear;
-        const minimum = minimumExactV24[binding.minimumRowId]?.[year]
-          || minimumSourceV22[binding.minimumRowId]?.[year]
-          || officialRowByIdV21.get(binding.minimumRowId)?.minimumByYear?.[year];
-        const regional = officialRowByIdV21.get(binding.regionalRowId)?.regionalTalentEligibilityByYear?.[year] === true;
-        return {
-          ...row, history: { [year]: row.history[binding.sourceYear] },
-          minimumByYear: minimum ? { [year]: minimum } : {},
-          regionalTalentEligibility: null,
-          regionalTalentEligibilityByYear: regional ? { [year]: true } : {},
-        };
-      });
+      setPublicRows(verifiedData);
       const renderedRowsById = new Map();
       const schoolCaseRowsByKey = new Map();
       const schoolCaseYears = new Set();
@@ -6502,18 +6630,7 @@ body #filterPopover .doctor-filter-note {
         searchAliasesByCampus.get(identity).push(alias);
       }
       const campuses = new Map();
-      for (const university of new Set(rows.map(row => row.university))) {
-        const label = canonicalCampusDisplay(university);
-        const identity = campusAliasLookupKey(label);
-        const terms = [...new Set([university, label,
-          ...(campusAliasesByIdentity.get(identity) || []),
-          ...(searchAliasesByCampus.get(identity) || [])])];
-        const searchKeys = [...new Set(terms.flatMap(term=>[term,term.replace(/한국외대/g,'한국외국어대학교')]).map(universityTextKey).filter(Boolean))];
-        campuses.set(university, { label, identity, searchText:terms.join(' '), searchKeys });
-      }
-
-      const exactUniversityKeys = new Set([...campuses.values()].map(campus => campus.identity));
-      const canonicalUniversityOptions = [...new Set([...campuses.values()].map(campus => campus.label))];
+      let exactUniversityKeys, canonicalUniversityOptions;
       const rowsByScopeCategory = new Map();
       const rowsByCampus = new Map();
       const rowsByCategory = new Map();
@@ -6525,10 +6642,28 @@ body #filterPopover .doctor-filter-note {
         else index.set(key, [row]);
       }
 
-      for (const row of rows) {
-        indexRowV48(rowsByScopeCategory, `${row.scope}\u0000${row.category}`, row);
-        indexRowV48(rowsByCampus, campuses.get(row.university).identity, row);
+      function refreshPublicIndex() {
+        campuses.clear();
+        rowsByScopeCategory.clear();
+        rowsByCampus.clear();
+        rowsByCategory.clear();
+        for (const university of new Set(rows.map(row => row.university))) {
+          const label = canonicalCampusDisplay(university);
+          const identity = campusAliasLookupKey(label);
+          const terms = [...new Set([university, label,
+            ...(campusAliasesByIdentity.get(identity) || []),
+            ...(searchAliasesByCampus.get(identity) || [])])];
+          const searchKeys = [...new Set(terms.flatMap(term=>[term,term.replace(/한국외대/g,'한국외국어대학교')]).map(universityTextKey).filter(Boolean))];
+          campuses.set(university, { label, identity, searchText:terms.join(' '), searchKeys });
+        }
+        exactUniversityKeys = new Set([...campuses.values()].map(campus=>campus.identity));
+        canonicalUniversityOptions = [...new Set([...campuses.values()].map(campus=>campus.label))];
+        for (const row of rows) {
+          indexRowV48(rowsByScopeCategory, `${row.scope}\u0000${row.category}`, row);
+          indexRowV48(rowsByCampus, campuses.get(row.university).identity, row);
+        }
       }
+      refreshPublicIndex();
 
       function searchCandidatesV48(scope, category, exactCampusKey) {
         if (exactCampusKey !== null) return rowsByCampus.get(exactCampusKey) || [];
@@ -6559,11 +6694,13 @@ body #filterPopover .doctor-filter-note {
           const active = button.dataset.scope === draft.scope;
           button.classList.toggle('active', active);
           button.setAttribute('aria-selected', String(active));
+          if (active) $('currentScope').textContent = displayText(button.textContent.trim());
         });
         document.querySelectorAll('.category-tab').forEach(button => {
           const active = button.dataset.category === draft.category;
           button.classList.toggle('active', active);
           button.setAttribute('aria-selected', String(active));
+          if (active) $('currentCategory').textContent = displayText(button.textContent.trim());
         });
         document.querySelectorAll('[data-cutoff]').forEach(button => {
           const active = button.dataset.cutoff === draft.filters.cutoff;
@@ -6580,7 +6717,92 @@ body #filterPopover .doctor-filter-note {
 
       const viewChosen = { scope:false, category:false };
 
+      const criteriaStorageKey = 'haneye-five-simple-criteria-v1:' + (MOBILE ? 'mobile' : 'pc');
+
+      function rememberCriteria() {
+        const {region,band,field,admission,minimum,keyword,cutoff,excludeRegional,excludeRegionalDoctor,excludeWomen}=draft.filters;
+        try {
+          sessionStorage.setItem(criteriaStorageKey, JSON.stringify({
+            scope:draft.scope, category:draft.category, yearMode:draft.yearMode,
+            universityQuery:draft.universityQuery, universityExact:draft.universityExact,
+            score:draft.score, scopeChosen:viewChosen.scope, categoryChosen:viewChosen.category,
+            filters:{region,band,field,admission,minimum,keyword,cutoff,excludeRegional,excludeRegionalDoctor,excludeWomen}
+          }));
+        } catch {}
+      }
+
+      function restoreCriteria() {
+        let saved;
+        try { saved = JSON.parse(sessionStorage.getItem(criteriaStorageKey)); }
+        catch { return false; }
+        if (!saved || typeof saved !== 'object') return false;
+        const hasOption = (element,value) => [...element.options].some(option=>option.value===value);
+        const knownTab = (selector, key, value) => [...document.querySelectorAll(selector)].some(tab=>tab.dataset[key]===value);
+        if (knownTab('.scope-tab','scope',saved.scope)) draft.scope = saved.scope;
+        if (knownTab('.category-tab','category',saved.category)) draft.category = saved.category;
+        if (hasOption($('yearPicker'),saved.yearMode)) draft.yearMode = saved.yearMode;
+        draft.universityQuery = typeof saved.universityQuery==='string' ? saved.universityQuery.trim().slice(0,160) : '';
+        draft.universityExact = saved.universityExact===true;
+        draft.score = Number.isFinite(saved.score) && saved.score>=1 && saved.score<=5 ? saved.score : null;
+        viewChosen.scope = saved.scopeChosen===true;
+        viewChosen.category = saved.categoryChosen===true;
+        for (const [key, control] of Object.entries(filterControls)) {
+          const value = saved.filters?.[key];
+          if (control.type === 'checkbox') draft.filters[key] = value === true;
+          else if (control.options && hasOption(control,value)) draft.filters[key] = value;
+          else if (key==='keyword' && typeof value==='string') draft.filters[key] = value.trim().slice(0,240);
+          if (control.type === 'checkbox') control.checked = draft.filters[key];
+          else control.value = draft.filters[key];
+        }
+        if ([...document.querySelectorAll('[data-cutoff]')].some(button=>button.dataset.cutoff===saved.filters?.cutoff)) {
+          draft.filters.cutoff = saved.filters.cutoff;
+        }
+        if (!selectedYears().some(year=>year>=2027)) {
+          draft.filters.excludeRegionalDoctor = false;
+          filterControls.excludeRegionalDoctor.checked = false;
+        }
+        $('yearPicker').value = draft.yearMode;
+        $('universitySearch').value = draft.universityQuery;
+        $('universityClear').classList.toggle('show', Boolean(draft.universityQuery));
+        $('myScore').value = draft.score ?? '';
+        $('scoreClear').classList.toggle('show', draft.score !== null);
+        return true;
+      }
+
+
+      let fullRequest;
+      function warmFullDataset() {
+        if (fullyLoaded) return Promise.resolve();
+        if (!fullRequest) fullRequest = fetchVerifiedDataset(fullPayload).then(dataset=>{
+          const initialRows=new Map(verifiedData.rows.map(row=>[row.id,row]));
+          dataset.rows=dataset.rows.map(row=>initialRows.get(row.id)||row);
+          Object.assign(dataset.minimumExactV24,verifiedData.minimumExactV24);
+          Object.assign(dataset.minimumSourceV22,verifiedData.minimumSourceV22);
+          setPublicRows(dataset);
+          refreshPublicIndex();
+          refreshUniversityOptions();
+          fullyLoaded=true;
+          performance.mark('haneye-full-data-ready');
+        }).catch(error=>{
+          fullRequest=null;
+          throw error;
+        });
+        return fullRequest;
+      }
+
       function commitDraft(searchStarted = 0) {
+        if (!fullyLoaded && (draft.scope !== 'medical' || draft.universityQuery)) {
+          const version=renderRevision;
+          setSearchLoading(true);
+          warmFullDataset().then(()=>{
+            if (version===renderRevision) commitDraft(searchStarted);
+          },()=>{
+            if (version!==renderRevision) return;
+            setSearchLoading(false);
+            toast('전체 결과를 불러오지 못했습니다. 다시 검색해 주세요.');
+          });
+          return;
+        }
         const reveal = Boolean(draft.universityQuery) &&
           (draft.universityQuery !== state.universityQuery || draft.universityExact !== state.universityExact);
         const scopeChanged = state.scope !== draft.scope;
@@ -6599,6 +6821,7 @@ body #filterPopover .doctor-filter-note {
           if (state.scope === 'integrated') state.expanded.add('U');
         }
         render(reveal, searchStarted);
+        rememberCriteria();
       }
 
       let draftRenderFrame = 0;
@@ -8272,21 +8495,27 @@ body #filterPopover .doctor-filter-note {
         }
       });
 
-      $('universityOptions').innerHTML = canonicalUniversityOptions.sort((a, b) => a.localeCompare(b, 'ko')).map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
+      function refreshUniversityOptions() {
+        $('universityOptions').innerHTML = canonicalUniversityOptions.sort((a, b) => a.localeCompare(b, 'ko')).map(name => `<option value="${escapeHtml(name)}"></option>`).join('');
+      }
+      refreshUniversityOptions();
+
+      const hadCriteria = restoreCriteria();
       syncDraftControls();
       updateFilterSummary();
-      render();
+      if (hadCriteria) commitDraft();
+      else render();
+      requestAnimationFrame(()=>setTimeout(()=>warmFullDataset().catch(()=>{}),150));
     })();
     status.hidden = true;
     home.removeAttribute('aria-busy');
+    performance.mark('haneye-first-usable');
   } catch {
     home.setAttribute('aria-busy', 'false');
     home.inert = true;
     status.hidden = false;
     status.setAttribute('role', 'alert');
     status.textContent = '입시결과를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
-  } finally {
-    clearTimeout(timer);
   }
 })();
 </script>
