@@ -6065,6 +6065,167 @@ body #filterPopover[role=dialog] input#filterKeyword:not(:placeholder-shown){bac
 body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,.scope-tabs,.category-tabs,.scope-tab,.category-tab,.main-tab){border-radius:0!important;}
 
 </style>
+<style id="simple-five-v72-sort">
+/* Both headers and result rows use the same grid tracks and gutters. */
+#results .group.open .group-column-head {
+  display:grid;
+  align-items:center;
+  padding-block:0;
+  min-height:48px;
+  color:#b3cde0;
+  font-size:13px;
+  line-height:1.25;
+  font-weight:750;
+  text-align:center;
+  background:rgba(5,21,39,.24);
+}
+#results .group-column-head .axis,
+#results .group.open .mobile-grade-axis {
+  font-size:12px;
+  line-height:1.25;
+  font-weight:750;
+  color:#abc9e1;
+  letter-spacing:0;
+}
+#results .group-column-head .axis-scale,
+#results .mobile-grade-axis .axis-scale {height:18px;min-height:18px}
+#results .axis-scale > span {
+  top:50%;
+  transform:translate(-50%,-50%);
+  opacity:1;
+}
+#results .group.open .mobile-grade-axis {box-sizing:border-box;height:auto; padding-block:6px;}
+#results .order-heading {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  margin:0;
+  padding:0;
+  font:inherit;
+  color:#ddf2ff;
+  white-space:nowrap;
+  cursor:pointer;
+  border-radius:9px;
+  border:0;
+  background:none;
+  touch-action:manipulation;
+}
+#results .order-heading>span {position:relative;}
+#results .order-heading svg {
+  display:block;
+  position:absolute;
+  top:50%;
+  left:calc(100% + 5px);
+  transform:translateY(-50%);
+  color:#92b7cb;
+  width:14px;
+  height:16px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+@media (hover:hover) {
+  #results .order-heading:hover {background:#29455c;color:white}
+}
+#results .order-heading[aria-pressed="true"] {background:#267182;color:white}
+#results .order-heading[aria-pressed="true"] svg {color:white}
+#results .order-heading[data-order="asc"] .arrow-down,
+#results .order-heading[data-order="desc"] .arrow-up {display:none}
+#results .order-heading[data-order="asc"] .arrow-up {transform:translateY(4px)}
+#results .order-heading[data-order="desc"] .arrow-down {transform:translateY(-4px)}
+#results .order-heading:focus-visible,#orderReset:focus-visible {outline:2px solid #a0fff2;outline-offset:-3px}
+body.mobile-edition #results .group.open .group-column-head > :not(button) {display:none}
+@media(max-width:1160px) {
+  body.school-source #results .group.open .group-column-head > :not(button) {display:none}
+}
+@media(max-width:1100px) {
+  #results .group.open .group-column-head > :not(button) {display:none}
+}
+#orderReset {gap:6px;background:#20586a;color:#efffff}
+#orderReset:disabled {display:none}
+#orderReset svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:620px){
+  body .result-float-actions:has(#orderReset:enabled){
+    display:flex;justify-content:center;gap:4px;
+    left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));
+    margin:auto;max-width:420px;
+  }
+  body .result-float-actions:has(#orderReset:enabled) .result-float-action{
+    min-width:0;min-height:44px;flex:1;padding-inline:3px;white-space:nowrap;font-size:12px;gap:3px;
+  }
+  body .result-float-actions:has(#orderReset:enabled) .result-float-action:disabled{display:none}
+}
+#appHome .plot-legend-bar .university-converted-badge,
+#detailDialog .modal-metric-legend .university-converted-badge {
+  display:inline-grid;
+  place-items:center;
+  margin:0;
+  gap:0;
+  font-size:13px;
+  flex-shrink:0;
+}
+#appHome .basis-key, #detailDialog .basis-key {white-space:nowrap}
+@media(max-width:560px){
+  body:not(.school-source) #appHome[data-simple-dashboard] > .plot-legend-bar {
+    justify-content:center; gap:7px 14px;
+    padding:6px 4px 9px;
+    font-size:12px;
+  }
+  #appHome .plot-legend-bar .legend-item {gap:5px}
+}
+/* Keep the metric, grade and institutional conversion mark in a single unit. */
+#results .result-row > .grade-cell:has(.grade-value) {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:baseline;
+  justify-content:center;
+  white-space:nowrap;
+}
+#results .result-row .converted-grade-amount {display:inline-flex;align-items:baseline}
+#results .result-row .converted-grade-amount .university-converted-badge {align-self:center}
+#results .result-row .grade-label {font-size:11px}
+#results .result-row .grade-unit {font-size:11px}
+#results .result-row .grade-unavailable {align-items:center}
+#results .result-row .grade-cell, #results .result-row .grade-unavailable-reason {text-align:center}
+@media(min-width:1101px) {
+  body:not(.mobile-edition):not(.school-source) #results {
+    --result-columns:minmax(135px,1.05fr) minmax(250px,2.4fr) 178px minmax(120px,1fr) minmax(125px,1fr);
+  }
+}
+@media(min-width:1161px) {
+  body.school-source:not(.mobile-edition) #results {
+    --result-columns:minmax(130px,.95fr) minmax(300px,3fr) 72px 72px 130px minmax(120px,1.05fr) minmax(110px,1fr);
+  }
+}
+@media(max-width:430px) {
+  body:not(.school-source) #results {
+    --result-columns:minmax(0,1fr) minmax(128px,1.12fr);
+    --result-gap:6px;
+  }
+  #results .order-heading {font-size:12px}
+  #results .order-heading svg {left:calc(100% + 2px);width:12px}
+  #results .result-row .identity {overflow-wrap:anywhere}
+  #results .result-row .grade-value {margin-inline-start:3px}
+  #results .result-row .grade-cell[data-wide] {grid-column:1 / -1;grid-row:2}
+  #results .result-row:has(.grade-cell[data-wide]) {
+    grid-template-areas:"identity identity" "grade grade" "plot plot" "admission admission" "minimum minimum";
+  }
+}
+@media(min-width:621px){
+  body .result-float-actions:has(#orderReset:enabled){display:flex;gap:6px}
+  body .result-float-actions:has(#orderReset:enabled) .result-float-action:disabled {display:none}
+  body .result-float-actions:has(#orderReset:enabled) .result-float-action {min-width:110px}
+}
+html:has(#orderReset:enabled) {scroll-padding-bottom:70px}
+#results .result-row > .grade-cell:has(.grade-value) {line-height:1.35}
+#results .result-row .grade-cell[data-wide] .converted-grade-amount {flex-shrink:0}
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -6318,6 +6479,7 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
   </main>
 
   <nav class="result-float-actions" aria-label="결과 빠른 동작">
+    <button class="result-float-action" id="orderReset" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>정렬 초기화</button>
     <button class="result-float-action" id="collapseAllResults" type="button" aria-label="펼친 결과 모두 접기" disabled>결과 모두 접기</button>
     <button class="result-float-action" id="scrollToTop" type="button" aria-label="페이지 위로 올라가기" disabled>위로 올라가기</button>
   </nav>
@@ -6706,8 +6868,6 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
       const gradeAxisValues = ['1.0','2.0','3.0','4.0','5.0'];
       const gradeAxisHtml = gradeAxisValues.map((value, index) => `<span style="--axis-pos:${index * 25}%">${value}</span>`).join('');
       const alignedGradeAxisHtml = `<div class="axis-scale">${gradeAxisValues.map((value, index) => `<span style="--axis-pos:${index * 25}%">${value}</span>`).join('')}</div>`;
-      const officialColumnHeadHtml = `<div class="group-column-head" aria-hidden="true"><span>대학 모집단위</span><div class="axis">${alignedGradeAxisHtml}</div><span class="score-head">성적</span><span class="admission-head">전형</span><span class="score-head">수능 최저</span></div>`;
-      const schoolColumnHeadHtml = `<div class="group-column-head school-column-head" aria-hidden="true"><span>대학 모집단위</span><div class="axis" aria-label="그래프">${alignedGradeAxisHtml}</div><span class="school-count-head">지원 건수</span><span class="school-count-head">합격 건수</span><span class="score-head">성적</span><span class="admission-head">전형</span><span class="score-head">수능 최저</span></div>`;
       let toastTimer;
       let filterInputTimer;
       const posNumber = value => Math.max(0, Math.min(100, ((Number(value) - 1) / 4) * 100));
@@ -7980,7 +8140,7 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
         const metricKinds = new Set(available.flatMap(item => item.points.map(point => modalCutoffMarkerKindV22(point.metric))));
         const labels = [['metric-50', '50%컷'], ['metric-70', '70%컷'], ['metric-100', '100%컷'], ['metric-other', '기타 지표']];
         return `<div class="modal-metric-legend" aria-label="공개 컷 지표">${labels.filter(([kind]) => metricKinds.has(kind))
-          .map(([kind, label]) => `<span><i class="${kind}" aria-hidden="true"></i>${label}</span>`).join('')}</div>`;
+          .map(([kind, label]) => `<span><i class="${kind}" aria-hidden="true"></i>${label}</span>`).join('')}${available.some(item => item.universityConvertedMetrics.length) ? basisLegend() : ''}</div>`;
       }
 
       function displayAdmissionLabel(value) {
@@ -8028,8 +8188,8 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
               <button class="detail-button" type="button" data-detail="${row.id}">자세히 보기</button>
             </div>
             ${schoolStats ? `<div class="school-count school-support-count" aria-label="지원 건수 ${schoolStats.applications}건">${schoolStats.applications}건</div><div class="school-count school-accepted-count" aria-label="합격 건수 ${schoolStats.accepted}건">${schoolStats.accepted}건</div>` : ''}
-            <div class="grade-cell">
-              ${Number.isFinite(grade) ? `<span class="grade-label ${metricPresentation.kind}">${escapeDisplay(metricPresentation.text)}</span>${convertedIcon ? '<wbr><span class="converted-grade-amount">' : ''}<span class="grade-value">${grade.toFixed(2)}</span><span class="grade-unit">등급</span>${convertedIcon}${convertedIcon ? '</span>' : ''}` : essayLabel ? `<span class="essay-fullscore">${essayLabel}</span>` : `<span class="grade-unavailable"><span>미공개</span><small class="grade-unavailable-reason">${escapeDisplay(unpublishedReason(row))}</small></span>`}
+            <div class="grade-cell"${Number.isFinite(grade) && metricPresentation.text.length > 5 ? " data-wide" : ""}>
+              ${Number.isFinite(grade) ? `<span class="grade-label ${metricPresentation.kind}">${escapeDisplay(metricPresentation.text)}</span>${convertedIcon ? '<span class="converted-grade-amount">' : ''}<span class="grade-value">${grade.toFixed(2)}</span><span class="grade-unit">등급</span>${convertedIcon}${convertedIcon ? '</span>' : ''}` : essayLabel ? `<span class="essay-fullscore">${essayLabel}</span>` : `<span class="grade-unavailable"><span>미공개</span><small class="grade-unavailable-reason">${escapeDisplay(unpublishedReason(row))}</small></span>`}
             </div>
             <div class="admission">
               <div class="admission-name">${escapeDisplay(displayAdmissionLabel(row.admission))}</div>
@@ -8042,6 +8202,7 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
       }
 
       function syncResultActions() {
+        $('orderReset').disabled = !resultOrder;
         $('collapseAllResults').disabled = !results.querySelector('.group.open');
         $('scrollToTop').disabled = window.scrollY < 120;
       }
@@ -8060,6 +8221,56 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
         }
         return null;
       }
+
+      let resultOrder = null;
+      const campusCollator = new Intl.Collator('ko-KR', {numeric:true});
+      function compareResult(a, b) {
+        const direction = resultOrder?.direction === 'desc' ? -1 : 1;
+        if (resultOrder?.key === 'campus') {
+          const nameOrder = campusCollator.compare(a.campus, b.campus) || campusCollator.compare(a.row.department, b.row.department);
+          if (nameOrder) return direction * nameOrder;
+        }
+        const validA = Number.isFinite(a.grade);
+        const validB = Number.isFinite(b.grade);
+        if (validA !== validB) return validA ? -1 : 1;
+        if (validA && a.grade !== b.grade) return (resultOrder?.key === 'grade' ? direction : 1) * (a.grade - b.grade);
+        return a.campus.localeCompare(b.campus,'ko') || a.row.department.localeCompare(b.row.department,'ko');
+      }
+
+      function resultHeading(key, label) {
+        const current = resultOrder?.key === key ? resultOrder.direction : '';
+        const next = current ? (current === 'asc' ? 'desc' : 'asc') : (key === 'grade' ? 'desc' : 'asc');
+        const hint = label + (current ? (current === 'asc' ? ' 오름차순' : ' 내림차순') : '') + (next === 'asc' ? ', 오름차순 정렬' : ', 내림차순 정렬');
+        return '<button type="button" class="order-heading" data-sort="' + key + '" data-order="' + current + '" data-next="' + next
+          + '" aria-pressed="' + Boolean(current) + '" aria-label="' + hint + '" title="' + hint + '"><span>' + label
+          + '<svg viewBox="0 0 16 18" aria-hidden="true"><path class="arrow-up" d="m4 7 4-4 4 4"/><path class="arrow-down" d="m4 11 4 4 4-4"/></svg></span></button>';
+      }
+
+      function resultHead(school) {
+        const counts = school ? '<span class="school-count-head">지원 건수</span><span class="school-count-head">합격 건수</span>' : '';
+        return '<div class="group-column-head' + (school ? ' school-column-head' : '') + '">'
+          + resultHeading('campus','대학 모집단위')
+          + '<div class="axis" aria-hidden="true">' + alignedGradeAxisHtml + '</div>' + counts
+          + resultHeading('grade','성적') + '<span class="admission-head">전형</span><span class="score-head">수능 최저</span></div>';
+      }
+
+      function basisLegend() {
+        return '<span class="legend-item official-legend basis-key">' + gradeBasisIconV22('university') + '대학 환산등급</span>';
+      }
+
+      document.querySelector('.plot-legend-bar .legend-line').parentElement.insertAdjacentHTML('beforebegin', basisLegend());
+      $('orderReset').addEventListener('click', () => {
+        resultOrder = null;
+        render();
+      });
+      results.addEventListener('click', event => {
+        const control = event.target.closest('button[data-sort]');
+        if (!control) return;
+        const groupId = control.closest('.group-rows').id;
+        resultOrder = {key:control.dataset.sort, direction:control.dataset.next};
+        render();
+        if (event.detail === 0) document.getElementById(groupId)?.querySelector('[data-sort="' + resultOrder.key + '"]')?.focus({preventScroll:true});
+      });
 
       function render(reveal = false, searchStarted = 0) {
         const revision = ++renderRevision;
@@ -8102,11 +8313,10 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
       }
 
       function paintResults(matchedRows) {
-        const decoratedList = matchedRows.map(row => ({ row, grade: state.source === 'school' ? schoolCaseStats(row).applicantAverage : displayGrade(row) })).sort((a, b) => {
-          if (Number.isFinite(a.grade) !== Number.isFinite(b.grade)) return Number.isFinite(a.grade) ? -1 : 1;
-          if (Number.isFinite(a.grade) && a.grade !== b.grade) return a.grade - b.grade;
-          return canonicalCampusDisplay(a.row.university).localeCompare(canonicalCampusDisplay(b.row.university), 'ko') || a.row.department.localeCompare(b.row.department, 'ko');
-        });
+        const decoratedList = matchedRows.map(row => ({
+          row, campus:canonicalCampusDisplay(row.university),
+          grade:state.source === 'school' ? schoolCaseStats(row).applicantAverage : displayGrade(row)
+        })).sort(compareResult);
         const list = decoratedList.map(entry => entry.row);
         renderedRowsById.clear();
         for (const row of list) renderedRowsById.set(String(row.id), row);
@@ -8156,7 +8366,7 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
                 </span>
               </button>
               <div class="group-rows" id="group-panel-${group.id}" role="region" aria-labelledby="group-toggle-${group.id}">
-                <div class="rows-inner">${(state.source === 'school' ? schoolColumnHeadHtml : officialColumnHeadHtml) + `<div class="mobile-grade-axis">${alignedGradeAxisHtml}</div>` + shown.map(renderRow).join('') + (shown.length < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
+                <div class="rows-inner">${resultHead(state.source === 'school') + `<div class="mobile-grade-axis">${alignedGradeAxisHtml}</div>` + shown.map(renderRow).join('') + (shown.length < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
               </div>
             </section>`;
         }).join('');
@@ -8280,6 +8490,7 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
       }
 
       function resetView() {
+        resultOrder = null;
         cancelQueuedDraft();
         viewChosen.scope = false;
         viewChosen.category = false;
