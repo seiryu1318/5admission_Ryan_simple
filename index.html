@@ -6259,6 +6259,51 @@ body.mobile-edition #results .group.open :is(.result-row,.detail-button,.minimum
   #results .group.open :is(.result-row,.detail-button,.minimum-info,.more-button) { scroll-margin-top: 86px; }
 }
 </style>
+<style id="simple-five-v74-category">
+/* The detail-action column is free beside the grade ticks in both layouts. */
+#results .result-sticky-head :is(.axis,.mobile-grade-axis) { position:relative; }
+#results .pinned-category {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  inset-inline-end:0;
+  box-sizing:border-box;
+  width:calc(var(--plot-action-space) - 9px);
+  height:28px;
+  padding-inline:3px;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  text-align:center;
+  white-space:nowrap;
+  font-size:14px;
+  font-weight:850;
+  line-height:1.15;
+  letter-spacing:-.02em;
+  background:#154652;
+  color:#bbffeb;
+  border-radius:8px;
+}
+#results .pinned-category svg {
+  flex:none;
+  width:17px;
+  height:17px;
+}
+#results .group.open.has-pinned-category .pinned-category { display:flex; }
+#results .group.open .mobile-grade-axis .pinned-category {
+  inset-inline-end:var(--result-gutter);
+  height:24px;
+  font-size:13px;
+  gap:4px;
+}
+#results .group.open .mobile-grade-axis .pinned-category svg {width:15px;height:15px}
+#results .pinned-category.long-category {font-size:12px;letter-spacing:-.035em;white-space:normal;word-break:keep-all;}
+#results .group.open .mobile-grade-axis .pinned-category.long-category {font-size:12px;height:28px}
+#results .pinned-category.long-category svg {display:none}
+body.school-source #results .pinned-category:not(.long-category) {font-size:13px;gap:4px}
+#results .pinned-category.long-category {line-height:1.08}
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -8279,11 +8324,24 @@ body.mobile-edition #results .group.open :is(.result-row,.detail-button,.minimum
           + '<svg viewBox="0 0 16 18" aria-hidden="true"><path class="arrow-up" d="m4 7 4-4 4 4"/><path class="arrow-down" d="m4 11 4 4 4-4"/></svg></span></button>';
       }
 
-      function resultHead(school) {
+      // Only watch open category titles. The header owns its label even after reordering.
+      const pinnedObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const group = entry.target.closest('.group');
+          if (!group?.isConnected) continue;
+          const box = entry.boundingClientRect;
+          group.classList.toggle('has-pinned-category', box.top < 0 && entry.intersectionRatio <= .5);
+        }
+      }, {threshold: [0, .5, 1]});
+      function categoryLabel(group) {
+        return '<span aria-hidden="true" class="pinned-category' + (group.id==='U' ? ' long-category' : '') + '">' +
+          groupIconV48(group.id) + '<span>' + escapeDisplay(group.name) + '</span></span>';
+      }
+      function resultHead(school,group) {
         const counts = school ? '<span class="school-count-head">지원 건수</span><span class="school-count-head">합격 건수</span>' : '';
         return '<div class="group-column-head' + (school ? ' school-column-head' : '') + '">'
           + resultHeading('campus','대학 모집단위')
-          + '<div class="axis" aria-hidden="true">' + alignedGradeAxisHtml + '</div>' + counts
+          + '<div class="axis" aria-hidden="true">' + alignedGradeAxisHtml + categoryLabel(group) + '</div>' + counts
           + resultHeading('grade','성적') + '<span class="admission-head">전형</span><span class="score-head">수능 최저</span></div>';
       }
 
@@ -8346,6 +8404,7 @@ body.mobile-edition #results .group.open :is(.result-row,.detail-button,.minimum
       }
 
       function paintResults(matchedRows) {
+        pinnedObserver.disconnect();
         const decoratedList = matchedRows.map(row => ({
           row, campus:canonicalCampusDisplay(row.university),
           grade:state.source === 'school' ? schoolCaseStats(row).applicantAverage : displayGrade(row)
@@ -8399,10 +8458,11 @@ body.mobile-edition #results .group.open :is(.result-row,.detail-button,.minimum
                 </span>
               </button>
               <div class="group-rows" id="group-panel-${group.id}" role="region" aria-labelledby="group-toggle-${group.id}">
-                <div class="rows-inner"><div class="result-sticky-head">${resultHead(state.source === 'school') + `<div class="mobile-grade-axis">${alignedGradeAxisHtml}</div></div>` + shown.map(renderRow).join('') + (shown.length < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
+                <div class="rows-inner"><div class="result-sticky-head">${resultHead(state.source === 'school', group) + `<div class="mobile-grade-axis">${alignedGradeAxisHtml}${categoryLabel(group)}</div></div>` + shown.map(renderRow).join('') + (shown.length < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
               </div>
             </section>`;
         }).join('');
+        results.querySelectorAll('.group.open > .group-toggle').forEach(button => pinnedObserver.observe(button));
         syncResultActions();
         if (dialog.open) {
           const detailId = dialog.dataset.rowId;
