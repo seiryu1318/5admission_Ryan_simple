@@ -6304,6 +6304,13 @@ body.mobile-edition #results .group.open :is(.result-row,.detail-button,.minimum
 body.school-source #results .pinned-category:not(.long-category) {font-size:13px;gap:4px}
 #results .pinned-category.long-category {line-height:1.08}
 </style>
+<style id="simple-five-v75-joined">
+#detailDialog .variant-values{padding:12px;margin-top:10px;border-radius:12px;background:#12334b;font-size:14px;color:#ffd591;text-align:center}
+#detailDialog .variant-values table{table-layout:fixed;border-collapse:collapse;width:100%;margin-top:6px;color:#e7f5ff;font-size:14px;font-variant-numeric:tabular-nums}
+#detailDialog .variant-values :is(th,td){padding:5px 1px;text-align:center;overflow-wrap:anywhere}
+#detailDialog .variant-values tbody tr:nth-child(odd){background:#193d56}
+#results .grade-split{color:#ffda97;font-weight:800;font-size:12px}
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -6417,7 +6424,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
             <label for="filterAdmission">전형명</label>
             <select id="filterAdmission">
               <option value="">전체 전형명</option>
-              <option>일반</option><option>학교추천</option><option>지역인재</option><option>논술</option>
+              <option value="일반">일반전형</option><option>학교추천</option><option>지역인재</option><option>논술</option>
             </select>
           </div>
           <div class="field">
@@ -6702,7 +6709,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
       const schoolCaseYears = new Set();
       let hasSchoolArtsCases = false;
       const schoolCasePart = value => String(value ?? '').normalize('NFKC').replace(/\s+/g, '');
-      const schoolLogicalKey = row => [row.university, row.department, row.admission, row.scope, row.category, row.group, row.region].map(schoolCasePart).join('\u0000');
+      const schoolLogicalKey = row => [row.university, displayText(row.department),displayAdmissionLabel(row.admission),row.scope,row.category,row.group,row.region,row.campus,row.round,row.session,row.phase].map(schoolCasePart).join('\u0000');
       const schoolCaseKey = (row, year) => `${schoolLogicalKey(row)}\u0000${schoolCasePart(year)}`;
       let schoolIndexReady = false;
       function ensureSchoolIndexV48() {
@@ -6752,7 +6759,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
         return core;
       }
       function officialDisplayKey(row) {
-        return [row.university, row.department, row.scope, row.category, row.group, row.region, officialAdmissionIdentity(row)]
+        return [row.source,row.university,row.round,row.session,row.phase,row.department,row.scope,row.category,row.group,row.region,officialAdmissionIdentity(row)]
           .map(lineagePart).join('\u0000');
       }
       function canonicalAdmissionDisplay(row) {
@@ -6766,7 +6773,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
         ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonicalJsonValue(value[key])])) : value;
       const semanticJson = value => JSON.stringify(canonicalJsonValue(value));
       const rowLatestYear = row => Math.max(0, ...Object.keys(row.history || {}).map(Number).filter(Number.isFinite));
-      function consolidateOfficialRows(list) {
+      function consolidateOriginalRows(list) {
         const groups = new Map();
         list.forEach(row => {
           const key = officialDisplayKey(row);
@@ -6781,7 +6788,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
           const representative = ordered[0];
           const history = {};
           const minimumByYear = {};
-          let conflict = false;
+          let conflict = new Set(items.map(r=>lineagePart(r.campus)).filter(Boolean)).size>1;
           items.forEach(item => {
             Object.entries(item.history || {}).forEach(([year, value]) => {
               if (Object.hasOwn(history, year) && semanticJson(history[year]) !== semanticJson(value)) conflict = true;
@@ -6810,6 +6817,121 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
       }
 
 
+
+      const joinedGradeViews = new WeakMap();
+      const aliasKeyCache = new WeakMap();
+      function isGeneralAdmission(name) {
+        return /^(?:(?:교과|종합|실기|논술|기타)[ⅠⅡⅢ]?\(일반전형\)|일반전형)$/u.test(displayAdmissionLabel(name));
+      }
+      function resultAliasKey(row) {
+        if (aliasKeyCache.has(row)) return aliasKeyCache.get(row);
+        const key = [row.source, campusIdentityKey(row.university),row.campus, row.region, row.category,
+          displayText(row.department),displayText(displayAdmissionLabel(row.admission)),row.round,row.session,row.phase]
+          .map(lineageFold).join('\u0000');
+        aliasKeyCache.set(row,key);
+        return key;
+      }
+      function samePublishedCohort(a,b) {
+        if (a.scope===b.scope && a.group===b.group) return true;
+        if (a.scope===b.scope && a.track && a.track===b.track) return true;
+        // A category tag may vary across sources. Split tracks stay separate unless
+        // the long and short track names also share annual recruitment evidence.
+        if (a.admission===b.admission) return false;
+        const overlap=Object.keys(a.history).filter(y=>Number(y)<=2026&&b.history[y]);
+        return overlap.length>0 && overlap.every(y=>{
+          const x=a.history[y],z=b.history[y];
+          return x.quota>0 && x.quota===z.quota && Number.isFinite(x.competition) && Number.isFinite(z.competition)
+            && Math.abs(x.competition-z.competition)<=.0500001;
+        });
+      }
+      function groupCaption(row) {
+        const name=groupSets[row.scope]?.find(item=>item.id===row.group)?.name;
+        return name || row.track || row.field || row.scope;
+      }
+      function distinctDepartment(row) {
+        return row.department+(row.displayTrack ? ' ('+row.displayTrack+')' : '');
+      }
+      function joinedHistory(items,year) {
+        const parts=items.map(item=>item.history[year]).filter(Boolean);
+        if (parts.length===1) return parts[0];
+        const metrics=new Map(), split=[];
+        for(const metric of publishedGradeMetrics) {
+          const pairs=[];
+          for(const part of parts) {
+            const five=metricValue(part,metric),nine=sourceMetricValue(part,metric);
+            if (!Number.isFinite(five)) continue;
+            let pair=pairs.find(p=>p.five===five&&p.nine===nine);
+            if(!pair){pair={five,nine,origins:[]};pairs.push(pair)}
+            pair.origins.push(part);
+          }
+          if (pairs.length===1) metrics.set(canonicalMetricName(metric),pairs[0]);
+          if (pairs.length>1) split.push({metric,pairs});
+        }
+        const values=[...new Set(parts.map(h=>h.competition).filter(Number.isFinite))];
+        const competition=values.find(n=>values.every(x=>n===x||(Number(x.toFixed(1))===x && Math.abs(x-n)<=.0500001)));
+        const history={...parts[0],competition:competition??null};
+        joinedGradeViews.set(history,{metrics,split,ratios:competition==null?values:[]});
+        return history;
+      }
+      function joinDisplayRows(items) {
+        if(items.length===1)return items[0];
+        const sorted=items.slice().sort((a,b)=>Number(b.admission===displayAdmissionLabel(b.admission))-Number(a.admission===displayAdmissionLabel(a.admission)) || rowLatestYear(b)-rowLatestYear(a) || a.id.localeCompare(b.id));
+        const years=[...new Set(items.flatMap(r=>Object.keys(r.history)))].sort();
+        const history={},minimumByYear={},admissionByYear={};
+        for(const y of years){
+          const owners=sorted.filter(r=>r.history[y]);
+          history[y]=joinedHistory(owners,y);
+          const rules=owners.map(r=>r.minimumByYear?.[y]).filter(Boolean);
+          const rule=rules.find(r=>r.sourceUrl)||rules[0];
+          if(rule)minimumByYear[y]=rule;
+          admissionByYear[y]=owners[0].admissionByYear?.[y]||owners[0].admission;
+        }
+        const introduced=items.map(r=>r.introducedYear).filter(Number.isFinite);
+        return {...sorted[0],history,minimumByYear,admissionByYear,
+          introducedYear:introduced.length?Math.min(...introduced):sorted[0].introducedYear,
+          newVerified:items.some(r=>r.newVerified),
+          lineageMemberIds:[...new Set(items.flatMap(r=>[r.id,...(r.lineageMemberIds||[])]))].sort()};
+      }
+      function consolidateOfficialRows(list) {
+        const grouped=new Map();
+        for (const row of consolidateOriginalRows(list)){
+          const key=resultAliasKey(row);
+          const old=grouped.get(key);
+          if(!old)grouped.set(key,row);
+          else if(Array.isArray(old))old.push(row);
+          else grouped.set(key,[old,row]);
+        }
+        const display=[];
+        for(const item of grouped.values()){
+          if(!Array.isArray(item)){display.push(item);continue}
+          const cohorts=[];
+          for(const row of item){
+            const bucket=cohorts.find(rows=>rows.every(r=>samePublishedCohort(r,row)));
+            if(bucket)bucket.push(row);else cohorts.push([row]);
+          }
+          for(const cohort of cohorts){
+            const row=joinDisplayRows(cohort);
+            display.push(cohorts.length>1 ? {...row,displayTrack:groupCaption(row)} : row);
+          }
+        }
+        return display;
+      }
+      function metricDisagreement(row,year) {
+        const split=joinedGradeViews.get(row.history?.[year])?.split;
+        if(!split?.length)return false;
+        const mode=state.filters.cutoff;
+        return mode==='priority'||split.some(s=>s.metric===mode);
+      }
+      function differingDetail(row) {
+        return detailYears(row).map(year=>{
+          const view=joinedGradeViews.get(row.history[year]);
+          if (!view?.split.length && !view?.ratios.length)return '';
+          const rows=view.split.flatMap(({metric,pairs})=>pairs.map(({five,nine})=>
+            `<tr><th scope="row">${escapeDisplay(presentationMetricLabel(metric).text)}</th><td>${five.toFixed(2)}</td><td>${Number.isFinite(nine)?(Number(nine.toFixed(2))===nine?nine.toFixed(2):String(nine)):'—'}</td></tr>`)).join('');
+          const ratios=view.ratios.length?`<p>경쟁률 ${view.ratios.map(v=>v.toFixed(2)+':1').join(' / ')}</p>`:'';
+          return `<section class="variant-values"><strong>${year}학년도 자료별 상이</strong>${rows?`<table><thead><tr><th>지표</th><th>5등급 환산</th><th>9등급 기준</th></tr></thead><tbody>${rows}</tbody></table>`:''}${ratios}</section>`;
+        }).join('');
+      }
       const state = {
         source: 'official',
         scope: 'medical',
@@ -7327,6 +7449,11 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
       }
 
       function resolvedMetricValue(history, metric, source = false) {
+        const joined=joinedGradeViews.get(history);
+        if(joined){
+          const pair=joined.metrics.get(canonicalMetricName(metric));
+          return (source?pair?.nine:pair?.five)??null;
+        }
         const mapped = resolveCanonicalMetricMap(history, metric, source ? 'sourceOfficialByCutoff' : 'officialByCutoff');
         if (mapped.conflict) return null;
         const direct = directMetricValue(history, metric, source);
@@ -7399,6 +7526,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
       }
 
       function availabilityLabel(row) {
+        if(selectedYears().some(y=>metricDisagreement(row,y)))return '자료별 상이';
         const labels = selectedYears().filter(year => row.history?.[year]).map(year => historyAvailabilityLabel(row, year));
         return labels.length && labels.every(label => label === '논술 100%') ? '논술 100%' : '미공개';
       }
@@ -7450,6 +7578,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
       }
 
       function unavailableReason(row) {
+        if(selectedYears().some(y=>metricDisagreement(row,y)))return '자료별 상이';
         return availabilityLabel(row) === '논술 100%' ? '논술 100%' : `미공개, ${unpublishedReason(row)}`;
       }
 
@@ -7556,6 +7685,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
       }
 
       function competitionLabel(row) {
+        if(selectedYears().some(y=>joinedGradeViews.get(row.history[y])?.ratios.length))return '경쟁률 자료별 상이';
         const histories = selectedYears().map(year => row.history[year]).filter(Boolean);
         const values = histories.map(history => history.competition).filter(Number.isFinite);
         if (!values.length) {
@@ -8100,7 +8230,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
             if (fieldKind === 'scope' && fieldValue !== 'integrated' && row.scope !== fieldValue) return false;
             if (!fieldKind) return false;
           }
-          if (f.admission && !row.admission.includes(f.admission)) return false;
+          if(f.admission && !(f.admission==='일반' ? isGeneralAdmission(row.admission) : row.admission.includes(f.admission)))return false;
           if (f.excludeWomen && /여(?:자)?대(?:학(?:교)?)?(?=$|\()/u.test(canonicalCampusDisplay(row.university))) return false;
           if (keywordNeedle && !keywordTextV48(row).includes(keywordNeedle)) return false;
           return true;
@@ -8138,7 +8268,8 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
         const hasAdoptedBasis = id => {
           const metrics = universityConvertedByRowV22[id]?.[year];
           return Array.isArray(metrics) && metrics.includes(key)
-            && officialRowByIdV21.get(String(id))?.history?.[year] === history;
+            && (officialRowByIdV21.get(String(id))?.history?.[year] === history
+              || joinedGradeViews.get(history)?.metrics.get(key)?.origins.includes(officialRowByIdV21.get(String(id))?.history?.[year]));
         };
         // A consolidated display row can borrow its history from a different ID.
         // Match the actual adopted history object from the sealed source ledger.
@@ -8222,6 +8353,9 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
       }
 
       function displayAdmissionLabel(value) {
+        const cleaned=String(value??'').trim();
+        if (cleaned==='일반') return '일반전형';
+        if (/^(교과|종합|실기|논술|기타)[ⅠⅡⅢ]?\(일반\)$/u.test(cleaned))return cleaned.slice(0,-1)+'전형)';
         const text = String(value ?? '').trim();
         return text.replace(/^(교과|종합|논술|실기|기타)\((.+)\)$/u, (_, type, label) => {
           const name = label.trim();
@@ -8254,7 +8388,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
           <article class="result-row" data-row-id="${row.id}" tabindex="0" style="--grade:${gradePosition}%;--range-end:${range ? posNumber(range.end) : gradePosition}%;--range-start:${rangeStart}%;--range-width:${rangeWidth}%;--my:${myPosition}%;--gap-start:${Math.min(gradePosition, myPosition)}%;--gap-width:${Math.abs(gradePosition - myPosition)}%">
             <div class="identity">
               <div class="university">${escapeDisplay(canonicalCampusDisplay(row.university))}</div>
-              <div class="department">${escapeDisplay(row.department)}</div>
+              <div class="department">${escapeDisplay(distinctDepartment(row))}</div>
             </div>
             <div class="plot" aria-label="${metricPointText || (Number.isFinite(grade) ? `입결 ${grade.toFixed(2)}등급` : essayLabel || unavailableReason(row))}${state.score ? `, 내 성적 ${state.score.toFixed(2)}등급` : ''}">
               <div class="plot-rail">
@@ -8267,7 +8401,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
             </div>
             ${schoolStats ? `<div class="school-count school-support-count" aria-label="지원 건수 ${schoolStats.applications}건">${schoolStats.applications}건</div><div class="school-count school-accepted-count" aria-label="합격 건수 ${schoolStats.accepted}건">${schoolStats.accepted}건</div>` : ''}
             <div class="grade-cell"${Number.isFinite(grade) && metricPresentation.text.length > 5 ? " data-wide" : ""}>
-              ${Number.isFinite(grade) ? `<span class="grade-label ${metricPresentation.kind}">${escapeDisplay(metricPresentation.text)}</span>${convertedIcon ? '<span class="converted-grade-amount">' : ''}<span class="grade-value">${grade.toFixed(2)}</span><span class="grade-unit">등급</span>${convertedIcon}${convertedIcon ? '</span>' : ''}` : essayLabel ? `<span class="essay-fullscore">${essayLabel}</span>` : `<span class="grade-unavailable"><span>미공개</span><small class="grade-unavailable-reason">${escapeDisplay(unpublishedReason(row))}</small></span>`}
+              ${Number.isFinite(grade) ? `<span class="grade-label ${metricPresentation.kind}">${escapeDisplay(metricPresentation.text)}</span>${convertedIcon ? '<span class="converted-grade-amount">' : ''}<span class="grade-value">${grade.toFixed(2)}</span><span class="grade-unit">등급</span>${convertedIcon}${convertedIcon ? '</span>' : ''}` : essayLabel ? `<span class="essay-fullscore">${essayLabel}</span>` : !schoolStats && selectedYears().some(y=>metricDisagreement(row,y)) ? '<span class="grade-split">자료별 상이</span>' : `<span class="grade-unavailable"><span>미공개</span><small class="grade-unavailable-reason">${escapeDisplay(unpublishedReason(row))}</small></span>`}
             </div>
             <div class="admission">
               <div class="admission-name">${escapeDisplay(displayAdmissionLabel(row.admission))}</div>
@@ -8555,7 +8689,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
         const f = draft.filters;
         const cutoffLabel = f.cutoff === 'priority' ? '' : f.cutoff;
         const fieldFilterLabel = f.field ? $('filterField').selectedOptions[0]?.textContent : '';
-        const labels = [f.region, f.band, fieldFilterLabel, f.admission, f.minimum && `최저 ${f.minimum}`, cutoffLabel, f.keyword && `“${f.keyword}”`, f.excludeRegional && '지역인재 제외', f.excludeRegionalDoctor && '지역의사제 제외', f.excludeWomen && '여대 제외'].filter(Boolean);
+        const labels = [f.region, f.band, fieldFilterLabel, displayAdmissionLabel(f.admission), f.minimum && `최저 ${f.minimum}`, cutoffLabel, f.keyword && `“${f.keyword}”`, f.excludeRegional && '지역인재 제외', f.excludeRegionalDoctor && '지역의사제 제외', f.excludeWomen && '여대 제외'].filter(Boolean);
         $('filterCount').textContent = labels.length;
         $('filterCount').classList.toggle('show', labels.length > 0);
         const activeFilters = $('activeFilters');
@@ -8668,7 +8802,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
           const universityConvertedMetrics = gradeAllowed
             ? points.filter(point => officialGradeBasisV22(row, year, point.metric)).map(point => point.metric) : [];
           return { year, history, points: gradeAllowed ? points : [], sourcePoints: gradeAllowed ? sourcePoints : [], factorLabel, universityConvertedMetrics,
-            availabilityLabel: historyAvailabilityLabel(row, year), unpublishedReason: historyUnpublishedReason(history, row.id, year), color: SERIES_COLORS[year] || '#69b7ff' };
+            availabilityLabel: metricDisagreement(row,year)?'자료별 상이':historyAvailabilityLabel(row, year), unpublishedReason: historyUnpublishedReason(history, row.id, year), color: SERIES_COLORS[year] || '#69b7ff' };
         });
       }
 
@@ -8676,6 +8810,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
         const available = series.filter(item => item.points.length);
         if (!available.length) {
           if (series.length && series.every(item => item.availabilityLabel === '논술 100%')) return '<div class="unpublished-notice"><strong>논술 100%</strong></div>';
+          if(series.some(item=>item.availabilityLabel==='자료별 상이'))return '';
           const reasons = [...new Set(series.map(item => item.unpublishedReason).filter(Boolean))];
           const reason = reasons.length > 1 ? '연도별 미공개 사유 상이' : reasons[0] || '공식 성적 자료 확인되지 않음';
           return `<div class="unpublished-notice"><strong>미공개</strong><small>${escapeDisplay(reason)}</small></div>`;
@@ -8694,6 +8829,7 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
         return `<div class="cutoff-summary-list">${series.map(item => {
           const year = `${item.year}학년도`;
           if (!item.points.length) {
+            if(item.availabilityLabel==='자료별 상이')return '';
             const status = item.availabilityLabel === '논술 100%' ? '<span>논술 100%</span>'
               : `<span class="unpublished-series"><b>미공개</b><small>${escapeDisplay(item.unpublishedReason)}</small></span>`;
             return `<div class="cutoff-summary-row cutoff-summary-row-unpublished"><strong>${year}</strong>${status}</div>`;
@@ -8727,9 +8863,11 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
         const series = schoolStats ? [] : detailSeries(row);
         $('modalKicker').textContent = `${sourceLabel()} ${row.category}`;
         $('modalTitle').textContent = displayText(canonicalCampusDisplay(row.university));
-        $('modalDept').textContent = displayText(`${row.department}  ${displayAdmissionLabel(row.admission)}`);
+        $('modalDept').textContent = displayText(`${distinctDepartment(row)}  ${displayAdmissionLabel(row.admission)}`);
+        const ownerIds = new Set([String(row.id),...(row.lineageMemberIds||[])]);
         let related = (rowsByCampus.get(campusIdentityKey(row.university)) || [])
-          .filter(item => item.group === row.group && item.source === state.source && item.id !== row.id)
+          .filter(item => item.group === row.group && item.source === state.source && !ownerIds.has(String(item.id))
+            && (state.source!=='official'||resultAliasKey(item)!==resultAliasKey(row)))
           .map(item => eligibleAdmissionViewV48(item,selectedYears(),state.filters))
           .filter(item => item && (yearValues(item).length || essayDisplayLabel(item)));
         if (state.source === 'school') {
@@ -8748,13 +8886,13 @@ body.school-source #results .pinned-category:not(.long-category) {font-size:13px
           </div>
           <div class="modal-chart">
             <div class="modal-chart-head"><span>${essayLabel ? '전형요소' : `${escapeHtml(metric)} 기준`}</span><strong>${Number.isFinite(grade) ? `${grade.toFixed(2)}등급` : essayLabel || availabilityLabel(row)}${convertedIcon}</strong></div>
-            ${schoolStats ? schoolAggregateDetailHtml(schoolStats) : `${seriesChartHtml(series)}\n            ${seriesSummaryHtml(series)}`}
+            ${schoolStats ? schoolAggregateDetailHtml(schoolStats) : `${seriesChartHtml(series)}\n            ${seriesSummaryHtml(series)}${differingDetail(row)}`}
           </div>
           ${minInfo?.showDetails ? `<div class="related-title">수능최저학력기준</div>
           <div class="minimum-summary" data-minimum-detail-panel></div>` : ''}
           <div class="related-title">${escapeDisplay(canonicalCampusDisplay(row.university))}의 같은 계열 입시결과</div>
           <div class="related-list">
-            ${related.length ? related.map(item => { const itemStats = state.source === 'school' ? schoolCaseStats(item) : null; const value = itemStats ? itemStats.applicantAverage : displayGrade(item); const label = essayDisplayLabel(item); return `<div class="related-item"><span>${escapeDisplay(displayAdmissionLabel(item.admission))} ${escapeDisplay(item.department)}</span><strong>${Number.isFinite(value) ? `${value.toFixed(2)}등급${itemStats ? '' : aggregateGradeBasisIconV22(item)}` : label || availabilityLabel(item)}</strong></div>`; }).join('') : '<div class="related-item"><span>다른 결과가 없습니다.</span><strong>—</strong></div>'}
+            ${related.length ? related.map(item => { const itemStats = state.source === 'school' ? schoolCaseStats(item) : null; const value = itemStats ? itemStats.applicantAverage : displayGrade(item); const label = essayDisplayLabel(item); return `<div class="related-item"><span>${escapeDisplay(displayAdmissionLabel(item.admission))} ${escapeDisplay(distinctDepartment(item))}</span><strong>${Number.isFinite(value) ? `${value.toFixed(2)}등급${itemStats ? '' : aggregateGradeBasisIconV22(item)}` : label || availabilityLabel(item)}</strong></div>`; }).join('') : '<div class="related-item"><span>다른 결과가 없습니다.</span><strong>—</strong></div>'}
           </div>`;
         const minimumPanel = $('modalBody').querySelector('[data-minimum-detail-panel]');
         if (minimumPanel && minInfo?.showDetails) renderMinimumTooltipModel(minimumPanel, minInfo, { context: 'dialog' });
