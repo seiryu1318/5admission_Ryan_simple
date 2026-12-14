@@ -6226,6 +6226,39 @@ html:has(#orderReset:enabled) {scroll-padding-bottom:70px}
 #results .result-row > .grade-cell:has(.grade-value) {line-height:1.35}
 #results .result-row .grade-cell[data-wide] .converted-grade-amount {flex-shrink:0}
 </style>
+<style id="simple-five-v73-sticky">
+/* The open group bounds its own sticky heading, never a nested scroll pane. */
+body #appHome #results .group.open {
+  overflow: clip;
+}
+body #appHome #results .group.open .rows-inner {
+  overflow: visible;
+}
+#results .group:not(.open) .result-sticky-head { display: none; }
+#results .group.open .result-sticky-head {
+  position: sticky;
+  top: 0;
+  z-index: 12;
+  isolation: isolate;
+  background-color: #0c253d;
+  box-shadow: 0 1px 0 rgba(140,204,229,.15), 0 4px 10px rgba(0,10,20,.14);
+}
+#results .group.open .result-sticky-head .group-column-head {
+  background: transparent;
+}
+#results .group.open .result-sticky-head:has(.mobile-grade-axis) .mobile-grade-axis {
+  background-color: #0c253d;
+}
+#results .group.open :is(.result-row,.detail-button,.minimum-info,.more-button) {
+  scroll-margin-top: 56px;
+}
+body.mobile-edition #results .group.open :is(.result-row,.detail-button,.minimum-info,.more-button) {
+  scroll-margin-top: 86px;
+}
+@media (max-width: 1160px) {
+  #results .group.open :is(.result-row,.detail-button,.minimum-info,.more-button) { scroll-margin-top: 86px; }
+}
+</style>
 </head>
 <body>
   <div id="publicDataStatus" role="status" aria-live="polite" style="max-width:40rem;margin:1rem auto;padding:.75rem 1rem;color:#e9f5ff;text-align:center">입시결과를 불러오는 중입니다.</div><main class="app" id="appHome" data-simple-dashboard="pc" inert aria-busy="true">
@@ -8366,7 +8399,7 @@ html:has(#orderReset:enabled) {scroll-padding-bottom:70px}
                 </span>
               </button>
               <div class="group-rows" id="group-panel-${group.id}" role="region" aria-labelledby="group-toggle-${group.id}">
-                <div class="rows-inner">${resultHead(state.source === 'school') + `<div class="mobile-grade-axis">${alignedGradeAxisHtml}</div>` + shown.map(renderRow).join('') + (shown.length < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
+                <div class="rows-inner"><div class="result-sticky-head">${resultHead(state.source === 'school') + `<div class="mobile-grade-axis">${alignedGradeAxisHtml}</div></div>` + shown.map(renderRow).join('') + (shown.length < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
               </div>
             </section>`;
         }).join('');
