@@ -6396,7 +6396,7 @@ body #appHome[data-simple-dashboard] #methodList80>span:first-child{font-size:12
 @media(min-width:1320px){
  body #appHome[data-simple-dashboard="pc"][data-sidebar-active]{
   grid-template-columns:var(--sidebar-rail) minmax(0,1fr) clamp(453px,35vw,530px) clamp(200px,15vw,240px)!important;
-  padding-block-start:10px!important;
+  padding-block-start:0!important;
  }
  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .score-zone .score-unit{min-width:27px;white-space:nowrap;display:inline-block!important;width:auto!important}
  body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .dashboard-sidebar-slot>#dashboardSidebar {
@@ -6412,13 +6412,13 @@ body #appHome[data-simple-dashboard] #methodList80>span:first-child{font-size:12
  body #appHome[data-simple-dashboard="pc"][data-sidebar-active]>.topbar{
   margin-inline-start:calc(-1 * var(--dashboard-spacing))!important;align-self:stretch!important;
   width:calc(100% + var(--dashboard-spacing))!important;max-width:none!important;padding:0!important;
-  background:var(--surface-rail)!important;border-radius:0 16px 16px 0!important;
+  background:var(--surface-rail)!important;border-radius:0 0 16px 0!important;
  }
  body #appHome[data-simple-dashboard="pc"][data-sidebar-active]>.topbar .top-actions{
   display:grid!important;grid-template-columns:1fr 1.06fr!important;gap:3px!important;
   padding:7px 7px 7px 0!important;align-self:start!important;align-items:center!important;
   width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;height:58px!important;
-  border-radius:0 16px 16px 0!important;box-shadow:none!important;background:var(--surface-rail)!important;
+  border-radius:0 0 16px 0!important;box-shadow:none!important;background:var(--surface-rail)!important;
  }
  body #appHome[data-simple-dashboard="pc"][data-sidebar-active]>.topbar .top-actions .top-link{
   width:100%!important;min-width:0!important;max-width:none!important;min-height:44px!important;height:44px!important;
@@ -6617,9 +6617,9 @@ body.mobile-edition #filterPopover[role=dialog] .checks[role=group]{grid-templat
  body:not(.mobile-edition) #appHome[data-simple-dashboard="pc"][data-sidebar-active] .dashboard-sidebar-slot>#dashboardSidebar{
    position:fixed!important;inset-block:0!important;height:100vh!important;height:100dvh!important;
    max-block-size:none!important;box-sizing:border-box!important;overflow-y:auto!important;
-   overscroll-behavior:contain;margin-block:0!important;padding-block:10px!important;
+   overscroll-behavior:contain;margin-block:0!important;padding-block:0 10px!important;
    border-radius:0!important;
-   --nav-row:max(44px,calc((100dvh - 167px)/11));
+   --nav-row:max(44px,calc((100dvh - 157px)/11));
  }
  body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar button[data-rail-icon]{
    min-block-size:var(--nav-row)!important;height:var(--nav-row)!important;max-height:none!important;
@@ -6634,7 +6634,7 @@ body.mobile-edition #filterPopover[role=dialog] .checks[role=group]{grid-templat
 }
 @media(min-width:1320px){
  body:not(.mobile-edition) #appHome[data-simple-dashboard="pc"][data-sidebar-active] .dashboard-sidebar-slot>#dashboardSidebar:not(:has(>.main-tabs)){
-    --nav-row:max(44px,calc((100dvh - 113px)/9));
+    --nav-row:max(44px,calc((100dvh - 103px)/9));
  }
  body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar:not(:has(>.main-tabs)) .scope-label{
     display:none!important
@@ -7295,7 +7295,7 @@ function alternate82(row){
         if (university === '동국대' && row.category === '교과' && ['교과(학교장추천)','교과(학교장추천인재)'].includes(rawAdmission)) core = '학교장추천인재';
         return core;
       }
-      function officialDisplayKey(row) {
+      function baseDisplayKey83(row) {
         return [row.source,row.university,row.round,row.session,row.phase,row.department,row.scope,row.category,row.group,row.region,officialAdmissionIdentity(row)]
           .map(lineagePart).join('\u0000');
       }
@@ -7310,17 +7310,18 @@ function alternate82(row){
         ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonicalJsonValue(value[key])])) : value;
       const semanticJson = value => JSON.stringify(canonicalJsonValue(value));
       const rowLatestYear = row => Math.max(0, ...Object.keys(row.history || {}).map(Number).filter(Number.isFinite));
-      function consolidateOriginalRows(list) {
+      function* consolidateOriginalRows(list) {
         const groups = new Map();
-        list.forEach(row => {
+        let check83=0;
+        for(const row of list){if((++check83&127)===0)yield;
           const key = officialDisplayKey(row);
           const values = groups.get(key) || [];
           values.push(row);
           groups.set(key, values);
-        });
+        }
         const output = [];
-        groups.forEach(items => {
-          if (items.length === 1) { output.push(items[0]); return; }
+        for(const items of groups.values()){if((++check83&127)===0)yield;
+          if (items.length === 1) { output.push(items[0]); continue; }
           const ordered = [...items].sort((a, b) => rowLatestYear(b) - rowLatestYear(a) || String(a.id).localeCompare(String(b.id)));
           const representative = ordered[0];
           const history = {};
@@ -7336,7 +7337,7 @@ function alternate82(row){
               else minimumByYear[year] = value;
             });
           });
-          if (conflict) { output.push(...items); return; }
+          if (conflict) { output.push(...items); continue; }
           const introducedYears = items.map(item => Number(item.introducedYear)).filter(Number.isFinite);
           const merged = {
             ...representative,
@@ -7349,7 +7350,7 @@ function alternate82(row){
             admissionByYear: Object.fromEntries(items.flatMap(item => Object.keys(item.history || {}).map(year => [year, item.admission])).sort(([a], [b]) => Number(a) - Number(b)))
           };
           output.push(merged);
-        });
+        }
         return output;
       }
 
@@ -7451,8 +7452,9 @@ function alternate82(row){
         if(unitHistory79(row).length<2)return text;
         return '<button type="button" class="name-trigger unit-trigger79" aria-expanded="false" aria-controls="yearNote77" aria-label="'+text+' 모집단위명 변경 내역">'+text+'<svg class="renamed77" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14l-4-4M17 14H3l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
       }
-      function consolidateOfficialRows(list){
-        const rows=collect78(list), bundles=new Map(), output=[];
+      function consolidateOfficialRows(list){return runNow83(combine83(list))}
+      function* combine83(list){
+        const rows=yield* collect78(list), bundles=new Map(), output=[];
         for(const row of rows){
           const group=cohort79(row);
           if(!group){output.push(row);continue}
@@ -7484,9 +7486,9 @@ function alternate82(row){
         }
         return output;
       }
-      function collect78(list) {
+      function* collect78(list) {
         const grouped=new Map();
-        for (const row of consolidateOriginalRows(list)){
+        let check83=0;for (const row of (yield* consolidateOriginalRows(list))){ if((++check83&127)===0)yield;
           const key=resultAliasKey(row);
           const old=grouped.get(key);
           if(!old)grouped.set(key,row);
@@ -7495,7 +7497,7 @@ function alternate82(row){
         }
         const display=[];
         for(const item of grouped.values()){
-          if(!Array.isArray(item)){display.push(item);continue}
+          if(!Array.isArray(item)){display.push(item);continue}if((++check83&15)===0)yield;
           const cohorts=[];
           for(const row of item){
             const bucket=cohorts.find(rows=>rows.every(r=>samePublishedCohort(r,row)));
@@ -7928,14 +7930,15 @@ function alternate82(row){
       }
 
       function queueDraft(immediate = false, typing = false) {
-        syncDraftControls();
-        updateFilterSummary();
+        if(!typing||draft.universityExact!==state.universityExact){syncDraftControls();updateFilterSummary()}
         cancelQueuedDraft();
         if (immediate) {
           commitDraft();
         } else if (typing) {
           const started = performance.now();
-          searchDebounce = setTimeout(() => commitDraft(started), 160);
+          const q=draft.universityQuery;
+          const fast=q&&exactUniversityKeys.has(exactUniversityKey(q));
+          searchDebounce=setTimeout(()=>commitDraft(started),q?(fast?16:54):100);
         } else {
           draftRenderFrame = requestAnimationFrame(() => {
             draftRenderFrame = 0;
@@ -8841,7 +8844,112 @@ function specialEligibility82(row,year) {
         return years.some(year=>Object.hasOwn(history,year)) ? { ...row, history, minimumByYear } : null;
       }
 
-      function filteredRows({scope = state.scope, category = state.category} = {}) {
+      // Reuse results only for the current data array, selection and grade model.
+      let indexed83=null, viewKey83='', blank83=null;
+      let gradeCache83=new WeakMap(), names83=new WeakMap(), displayKeys83=new WeakMap();
+      const results83=new Map();
+      function runNow83(task){
+        let cursor=task.next();
+        while(!cursor.done)cursor=task.next();
+        return cursor.value;
+      }
+      function filteredRows(options){return runNow83(scan83(options))}
+      function* scan83({scope=state.scope,category=state.category}={}){
+        if(state.source!=='official')return yield* findRows83({scope,category});
+        const context=JSON.stringify([state.source,state.yearMode,state.filters,method80]);
+        if(indexed83!==rows||viewKey83!==context){
+          if(indexed83!==rows){displayKeys83=new WeakMap();names83=new WeakMap()}
+          indexed83=rows;viewKey83=context;results83.clear();blank83=null;gradeCache83=new WeakMap();
+        }
+        const q=state.universityQuery;
+        const k=JSON.stringify([scope,category,q,!!state.universityExact]);
+        if(!q&&blank83?.key===k)return blank83.rows;
+        const old=results83.get(k);
+        if(old)return old;
+        const data=yield* findRows83({scope,category});
+        if(!q)blank83={key:k,rows:data};
+        else if(data.length<=1500){
+          if(results83.size>=12)results83.delete(results83.keys().next().value);
+          results83.set(k,data);
+        }
+        return data;
+      }
+
+      function decorate83(row){
+        if(state.source!=='official')return {row,campus:canonicalCampusDisplay(row.university),grade:schoolCaseStats(row).applicantAverage};
+        let e=gradeCache83.get(row);
+        if(!e){e={row,campus:canonicalCampusDisplay(row.university),grade:displayGrade(row)}; gradeCache83.set(row,e)}
+        return e;
+      }
+      function officialDisplayKey(row){
+        let key=displayKeys83.get(row);
+        if(!key){key=baseDisplayKey83(row);displayKeys83.set(row,key)}
+        return key;
+      }
+      function matchNames83(needle){
+        let set=names83.get(campuses);
+        if(!set||set.needle!==needle||set.size!==campuses.size){
+          const allowed=new Set();
+          for(const [name,c] of campuses)if(c.searchKeys.some(s=>s.includes(needle)))allowed.add(name);
+          set={needle,size:campuses.size,allowed};names83.set(campuses,set)
+        }
+        return set.allowed;
+      }
+      let progressive83=0;
+      function cancelMore83(){
+        if(progressive83)cancelAnimationFrame(progressive83);
+        progressive83=0;
+      }
+      function completeRows83(groups){
+        const work=[];
+        for(const [id,items] of groups){
+          if(!state.expanded.has(id))continue;
+          const panel=document.getElementById('group-panel-'+id)?.querySelector('.rows-inner');
+          if(!panel)continue;
+          const pos=panel.querySelectorAll('.result-row').length;
+          const limit=Math.min(items.length,state.limits[id]||60);
+          if(pos<limit)work.push({items,pos,limit,panel,tail:panel.querySelector('.more-row')});
+        }
+        function step(){
+          progressive83=0;
+          if(!work.length)return;
+          const task=work[0];
+          const end=Math.min(task.pos+10,task.limit);
+          const markup=task.items.slice(task.pos,end).map(renderRow).join('');
+          if(task.tail)task.tail.insertAdjacentHTML('beforebegin',markup);
+          else task.panel.insertAdjacentHTML('beforeend',markup);
+          task.pos=end;
+          if(end===task.limit)work.shift();
+          if(work.length)progressive83=requestAnimationFrame(step);
+        }
+        if(work.length)progressive83=requestAnimationFrame(()=>{progressive83=requestAnimationFrame(step)});
+      }
+
+      function* prepareSearch83(){
+        const matched=yield* scan83();
+        for(let i=0;i<matched.length;i++){
+          if((i&127)===127)yield;
+          decorate83(matched[i]);
+        }
+        return matched;
+      }
+      function queryInSlices83(revision,done){
+        const job=prepareSearch83();
+        function slice(){
+          if(revision!==renderRevision)return;
+          const until=performance.now()+9;
+          do{
+            const tick=job.next();
+            if(tick.done){setSearchLoading(false);done(tick.value);return}
+          }while(performance.now()<until);
+          setSearchLoading(true);
+          if(globalThis.scheduler?.yield) scheduler.yield().then(slice);
+          else setTimeout(slice,0);
+        }
+        slice();
+      }
+
+      function* findRows83({scope,category}) {
         const f = state.filters;
         const universityNeedle = universityTextKey(state.universityQuery);
         const universityExactNeedle = exactUniversityKey(state.universityQuery);
@@ -8850,11 +8958,14 @@ function specialEligibility82(row,year) {
         const selectedYearValues = selectedYears();
         const keywordNeedle = f.keyword ? f.keyword.toLocaleLowerCase('ko') : '';
         // '통합/전 모집단위' is an all-unit view, not a literal source scope.
+        const names=!exactCampus&&universityNeedle?matchNames83(universityNeedle):null;
+        if(names && !names.size)return [];
         const candidates = searchCandidatesV48(scope, category, exactCampus ? universityExactNeedle : null);
         const matched = candidates.filter(row => {
+          if(names&&!names.has(row.university))return false;
           if (row.source !== state.source || !selectedYearValues.some(year => Boolean(row.history?.[year]))) return false;
           if (exactCampus && (row.category !== category || (scope !== 'integrated' && row.scope !== scope))) return false;
-          if (!exactCampus && universityNeedle && !campuses.get(row.university).searchKeys.some(key => key.includes(universityNeedle))) return false;
+          
           if (f.region && row.region !== f.region) return false;
           if (f.band && row.band !== f.band) return false;
           if (f.field) {
@@ -8873,7 +8984,7 @@ function specialEligibility82(row,year) {
         const filtered = f.excludeSpecial || f.excludeRegional || f.excludeRegionalDoctor
           ? matched.map(row => eligibleAdmissionViewV48(row,selectedYearValues,f)).filter(Boolean) : matched;
         if (state.source === 'official') {
-          const consolidated = consolidateOfficialRows(filtered);
+          const consolidated = yield* combine83(filtered);
           if (!f.minimum) return consolidated;
           return consolidated.filter(row => {
             const historyYears = selectedYearValues.filter(year => row.history?.[year]);
@@ -9130,10 +9241,10 @@ function specialEligibility82(row,year) {
           </article>`;
       }
 
-      function syncResultActions() {
+      function syncResultActions(event) {
         $('orderReset').disabled = !resultOrder;
         $('collapseAllResults').disabled = !results.querySelector('.group.open');
-        $('scrollToTop').disabled = window.scrollY < 120;
+        if(event)$('scrollToTop').disabled = window.scrollY < 120;else requestAnimationFrame(()=>{ $('scrollToTop').disabled = window.scrollY < 120; });
       }
 
       function alternativeUniversityView(respectSelection) {
@@ -9215,13 +9326,18 @@ function specialEligibility82(row,year) {
       });
 
       function render(reveal = false, searchStarted = 0) {
+        cancelMore83();
+        if(reveal || searchStarted) state.limits={};
         const revision = ++renderRevision;
         setSearchLoading(false);
         if (state.source === 'school') ensureSchoolIndexV48();
         hideMinimumOverlay();
         document.body.classList.toggle('has-score', Number.isFinite(state.score));
         document.body.classList.toggle('school-source', state.source === 'school');
-        let matchedRows = filteredRows();
+        if(searchStarted && state.source==='official' && !state.universityExact && !exactUniversityKeys.has(exactUniversityKey(state.universityQuery))){
+          queryInSlices83(revision,finish83);
+        } else finish83(filteredRows());
+        function finish83(matchedRows){
         if (reveal && !matchedRows.length) {
           const view = alternativeUniversityView(true);
           if (view) {
@@ -9241,26 +9357,25 @@ function specialEligibility82(row,year) {
           const group = state.scope === 'integrated' ? 'U' : matchedRows[0].group;
           state.expanded.add(group);
         }
-        const costlySearch = (searchStarted || (matchedRows.length>500 && document.getElementById("load81").hidden)) && (matchedRows.length >= 80 || performance.now() - searchStarted >= 230);
+        const quick83=!!(searchStarted||reveal);
+        const costlySearch = matchedRows.length>500 && document.getElementById('load81').hidden || (searchStarted && performance.now()-searchStarted>280);
         if (costlySearch) {
           setSearchLoading(true);
           requestAnimationFrame(() => requestAnimationFrame(() => {
             if (revision !== renderRevision) return;
-            try { paintResults(matchedRows); }
+            try { paintResults(matchedRows,quick83); }
             finally { setSearchLoading(false); }
           }));
         } else {
-          paintResults(matchedRows);
+          paintResults(matchedRows,quick83);
         }
       }
 
-      function paintResults(matchedRows) {
+      }
+      function paintResults(matchedRows,quick83) {
         closeNote77();
         pinnedObserver.disconnect();
-        const decoratedList = matchedRows.map(row => ({
-          row, campus:canonicalCampusDisplay(row.university),
-          grade:state.source === 'school' ? schoolCaseStats(row).applicantAverage : displayGrade(row)
-        })).sort(compareResult);
+        const decoratedList = matchedRows.map(decorate83).sort(compareResult);
         const list = decoratedList.map(entry => entry.row);
         renderedRowsById.clear();
         for (const row of list) renderedRowsById.set(String(row.id), row);
@@ -9298,7 +9413,8 @@ function specialEligibility82(row,year) {
         const visibleGroups = groupSets[state.scope].filter(group => (groupedList.get(group.id) || []).length > 0);
         results.innerHTML = visibleGroups.map(group => {
           const items = groupedList.get(group.id);
-          const shown = items.slice(0, state.limits[group.id] || 60);
+          const limit=state.limits[group.id]||60;
+          const shown=items.slice(0,quick83?(state.expanded.has(group.id)?(MOBILE?7:14):1):limit);
           const open = state.expanded.has(group.id);
           return `
             <section class="group ${open ? 'open' : ''} ${group.contract ? 'contract' : ''}" data-group="${group.id}">
@@ -9310,10 +9426,11 @@ function specialEligibility82(row,year) {
                 </span>
               </button>
               <div class="group-rows" id="group-panel-${group.id}" role="region" aria-labelledby="group-toggle-${group.id}">
-                <div class="rows-inner"><div class="result-sticky-head">${resultHead(state.source === 'school', group) + `</div>` + shown.map(renderRow).join('') + (shown.length < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
+                <div class="rows-inner"><div class="result-sticky-head">${resultHead(state.source === 'school', group) + `</div>` + shown.map(renderRow).join('') + (limit < items.length ? `<div class="more-row"><button class="more-button" type="button" data-more-group="${group.id}">더 보기</button></div>` : '')}</div>
               </div>
             </section>`;
         }).join('');
+        if(quick83)completeRows83(groupedList);
         results.querySelectorAll('.group.open > .group-toggle').forEach(button => pinnedObserver.observe(button));
         syncResultActions();
         if (dialog.open) {
