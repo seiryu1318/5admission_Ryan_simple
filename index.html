@@ -6036,7 +6036,7 @@ body #filterPopover[role=dialog] :is(.cutoff-button,.check-pill,select):hover{
 }
 body #appHome .dashboard-criteria :is(.scope-tabs,.category-tabs) button:is(.active,[aria-selected="true"]),
 body #filterPopover[role=dialog] .cutoff-buttons .cutoff-button:is(.active,[aria-pressed="true"]),
-body #filterPopover[role=dialog] .checks .check-pill:has(:is(#excludeRegional,#excludeWomen,#excludeRegionalDoctor):checked),
+body #filterPopover[role=dialog] .checks .check-pill:has(:is(#excludeSpecial,#excludeRegional,#excludeWomen,#excludeRegionalDoctor):checked),
 body #filterPopover[role=dialog] .field select:has(option:checked:not([value=""])),
 body #filterPopover[role=dialog] .field #filterKeyword:not(:placeholder-shown){
  background:#267182!important;color:#fff!important;
@@ -6059,8 +6059,8 @@ body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,
 
 </style>
 <style id="simple-five-v69-icons">
-body #filterPopover[role=dialog] :is(#cutoffField button.cutoff-button,.checks .check-pill:has(:is(#excludeRegional,#excludeRegionalDoctor,#excludeWomen)),select:is(#filterRegion,#filterBand,#filterField,#filterCategory,#filterAdmission,#filterMinimum),input#filterKeyword):hover{background:#29455c!important;color:#edf6ff!important;}
-body #filterPopover[role=dialog] :is(#cutoffField button.cutoff-button,.checks .check-pill:has(:is(#excludeRegional,#excludeRegionalDoctor,#excludeWomen)),select:is(#filterRegion,#filterBand,#filterField,#filterCategory,#filterAdmission,#filterMinimum),input#filterKeyword):is(.active,[aria-pressed="true"],:has(input:checked),:has(option:checked:not([value=""])),input#filterKeyword:not(:placeholder-shown)){background:#267182!important;color:#fff!important;}
+body #filterPopover[role=dialog] :is(#cutoffField button.cutoff-button,.checks .check-pill:has(:is(#excludeSpecial,#excludeRegional,#excludeRegionalDoctor,#excludeWomen)),select:is(#filterRegion,#filterBand,#filterField,#filterCategory,#filterAdmission,#filterMinimum),input#filterKeyword):hover{background:#29455c!important;color:#edf6ff!important;}
+body #filterPopover[role=dialog] :is(#cutoffField button.cutoff-button,.checks .check-pill:has(:is(#excludeSpecial,#excludeRegional,#excludeRegionalDoctor,#excludeWomen)),select:is(#filterRegion,#filterBand,#filterField,#filterCategory,#filterAdmission,#filterMinimum),input#filterKeyword):is(.active,[aria-pressed="true"],:has(input:checked),:has(option:checked:not([value=""])),input#filterKeyword:not(:placeholder-shown)){background:#267182!important;color:#fff!important;}
 body #filterPopover[role=dialog] input#filterKeyword:not(:placeholder-shown){background:#267182!important;color:#fff!important;}
 
 body #appHome[data-sidebar-active] .dashboard-sidebar :is(.main-tabs,.scope-row,.scope-tabs,.category-tabs,.scope-tab,.category-tab,.main-tab){border-radius:0!important;}
@@ -6577,6 +6577,70 @@ body:is(.has-score,.school-source) #results .result-row .plot-rail>.axis-scale>s
 #results .result-row .plot-rail>.track::after{inset:-3px 0;opacity:.16}
 body.school-source #results .result-row .plot-rail>.track::after{inset:-4px 0;opacity:.32}
 </style>
+<style id="criteria82">#results .group-column-head > .score-head { justify-self:stretch;text-align:center }
+@media(min-width:1101px){
+ body:not(.mobile-edition):not(.school-source) #results .result-row > .minimum {align-items:center;text-align:center}
+ body:not(.mobile-edition):not(.school-source) #results .result-row .minimum-label {display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+ body:not(.mobile-edition):not(.school-source) #results .result-row .minimum-label:has(.minimum-info)::before {content:"";flex:0 0 16px}
+ body:not(.mobile-edition):not(.school-source) #results .result-row .minimum-label .minimum-info {box-sizing:border-box;flex:0 0 16px;width:16px;margin:0}
+ body:not(.mobile-edition):not(.school-source) #results .result-row .minimum-label .minimum-label-text {display:block;overflow:visible;-webkit-line-clamp:unset;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+ body:not(.mobile-edition):not(.school-source) #results .result-row .minimum-unpublished-reason {text-align:center}
+}
+@media(min-width:1161px){
+ body.school-source:not(.mobile-edition) #results .result-row > .minimum {align-items:center;text-align:center}
+ body.school-source:not(.mobile-edition) #results .result-row .minimum-label {display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+ body.school-source:not(.mobile-edition) #results .result-row .minimum-label:has(.minimum-info)::before {content:"";flex:0 0 16px}
+ body.school-source:not(.mobile-edition) #results .result-row .minimum-label .minimum-info {box-sizing:border-box;flex:0 0 16px;width:16px;margin:0}
+ body.school-source:not(.mobile-edition) #results .result-row .minimum-label .minimum-label-text {display:block;overflow:visible;-webkit-line-clamp:unset;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+ body.school-source:not(.mobile-edition) #results .result-row .minimum-unpublished-reason {text-align:center}
+}
+body #filterPopover[role=dialog] .checks[role=group]{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-rows:1fr;gap:6px!important;align-items:stretch!important;width:100%;box-sizing:border-box;
+}
+body #filterPopover#filterPopover[role=dialog] .checks[role=group] label.check-pill:has(:is(#excludeSpecial,#excludeRegional,#excludeWomen,#excludeRegionalDoctor)){
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;min-width:0!important;max-width:none!important;width:100%!important;
+ height:100%!important;min-height:52px!important;box-sizing:border-box!important;
+ padding:5px 3px!important;gap:5px!important;line-height:1.3!important;
+ font-size:14px!important;letter-spacing:-.035em;word-break:keep-all;white-space:normal!important;
+ text-align:center;border:0!important;border-radius:9px!important;
+}
+body #filterPopover[role=dialog] .checks[role=group] .check-pill input[type=checkbox]{margin:0!important;flex:0 0 15px;width:15px!important;height:15px!important}
+body #filterPopover[role=dialog] .checks[role=group] .check-pill>span{display:block;font:inherit;letter-spacing:inherit}
+body #filterPopover[role=dialog] .checks[role=group] .check-pill .doctor-filter-note:not([hidden]){display:block;margin:1px 0 0!important;white-space:nowrap;font-size:11px;line-height:1.15}
+body #filterPopover#filterPopover[role=dialog] .checks[role=group] label.check-pill:has(input:focus-visible){outline:2px solid #a6ffef!important;outline-offset:1px}
+@media(max-width:680px){body #filterPopover[role=dialog] .checks[role=group]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+body.mobile-edition #filterPopover[role=dialog] .checks[role=group]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+
+@media (min-width:1320px) {
+ body:not(.mobile-edition) #appHome[data-simple-dashboard="pc"][data-sidebar-active] .dashboard-sidebar-slot>#dashboardSidebar{
+   position:fixed!important;inset-block:0!important;height:100vh!important;height:100dvh!important;
+   max-block-size:none!important;box-sizing:border-box!important;overflow-y:auto!important;
+   overscroll-behavior:contain;margin-block:0!important;padding-block:10px!important;
+   border-radius:0!important;
+   --nav-row:max(44px,calc((100dvh - 167px)/11));
+ }
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar button[data-rail-icon]{
+   min-block-size:var(--nav-row)!important;height:var(--nav-row)!important;max-height:none!important;
+ }
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar :is(.main-tabs,.dashboard-criteria,.scope-row,.category-row,.scope-tabs,.category-tabs){
+   flex-shrink:0!important;max-height:none!important;height:auto!important;border-radius:0!important;background:transparent!important;
+ }
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar .scope-label{
+   display:block!important;box-sizing:border-box!important;line-height:22px;height:22px;overflow:hidden;visibility:hidden;
+ }
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar:is(:hover,:has(:focus-visible)) .scope-label{visibility:visible}
+}
+@media(min-width:1320px){
+ body:not(.mobile-edition) #appHome[data-simple-dashboard="pc"][data-sidebar-active] .dashboard-sidebar-slot>#dashboardSidebar:not(:has(>.main-tabs)){
+    --nav-row:max(44px,calc((100dvh - 113px)/9));
+ }
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar:not(:has(>.main-tabs)) .scope-label{
+    display:none!important
+ }
+}
+</style>
 </head>
 <body><div id="load81" class="boot81"><strong id="loadLabel81">입시결과 불러오는 중</strong><span class="line81" role="progressbar" aria-labelledby="loadLabel81"><i></i></span></div><script>(()=>{
  const box=document.getElementById('load81'),track=box.querySelector('[role=progressbar]'),title=box.querySelector('strong');
@@ -6737,6 +6801,7 @@ body.school-source #results .result-row .plot-rail>.track::after{inset:-4px 0;op
           </div>
         </div>
         <div class="checks" role="group" aria-label="전형 제외 조건">
+          <label class="check-pill"><input id="excludeSpecial" type="checkbox"> 특별전형 제외</label>
           <label class="check-pill"><input id="excludeRegional" type="checkbox"> 지역인재 제외</label>
           <label class="check-pill"><input id="excludeRegionalDoctor" type="checkbox"><span>지역의사제 제외 <small id="regionalDoctorNote" class="doctor-filter-note" hidden>2027학년도부터</small></span></label>
           <label class="check-pill"><input id="excludeWomen" type="checkbox"> 여대 제외</label>
@@ -7106,8 +7171,48 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
           }
         }
       }
+      const correctedMinima82={"ofefebce0948791":{"key":["가톨릭관동대",2026,"의학과","교과(일반전형)"],"short":"3합 4","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 4 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"48140345d6ae4143dbc2a5213c49faa3c1dd4a82b0cfc70468a3285baf5116cc","old":"미적용","before":"NOT_APPLIED"},"o62528ae8f8df1b":{"key":["가톨릭관동대",2026,"의예과","교과일반"],"short":"3합 4","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 4 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"3810d9f878d996fffeb9b08fc93774eb7c55fe6922f971ab6fe1a4793954e265","old":"3합 4","before":"APPLIED"},"o4735eaad080c9e":{"key":["가톨릭관동대",2026,"의학과","교과(지역기균)"],"short":"3합 7","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 7 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"95d64d90201ecd8e961769b50634afbdff51953526ed6d5ac9102d31d76bf6da","old":"미적용","before":"NOT_APPLIED"},"oc9474d5fcee270":{"key":["가톨릭관동대",2026,"의예과","교과(농어촌)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 5 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"6cfca6c58817635b89ff347b9761c68113a9b8a63d35670016627091b7f26ac9","old":"3합 5","before":"APPLIED"},"oc76bbd1e41d87e":{"key":["가톨릭관동대",2026,"의학과","교과(지역인재)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 5 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"c710800ebbd8a567b4bcdd5a6197a852e0a7b67a6087828ac08c51c14e3c2615","old":"미적용","before":"NOT_APPLIED"},"o2ec2975219016b":{"key":["가톨릭관동대",2026,"의학과","종합(가톨릭지도자)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 5 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"50f67bfc34cc712744c1c5261438fefe1adec2b1d7d32c2843462f8e6ba387fc","old":"미적용","before":"NOT_APPLIED"},"o3749d74657b521":{"key":["가톨릭관동대",2026,"의학과","종합(일반전형)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 5 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"7bcda145832767dca975936907c45b1e0a889756fa1309ffd2838e6d01d5942e","old":"미적용","before":"NOT_APPLIED"},"oeba56937be8401":{"key":["가톨릭관동대",2026,"의학과","종합(지역인재)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 상위 3개 영역 등급 합 5 이내. 탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"13d9f1c82bf7f0979ea8998556787e634197dc38b3660f233b3903f1a9431499","old":"미적용","before":"NOT_APPLIED"},"o475378d48e05c3":{"key":["가톨릭관동대",2026,"간호학과","교과(지역기균)"],"short":"2합 10","detail":"국어, 수학, 영어, 탐구 중 상위 2개 영역 등급 합 10 이내. 탐구는 사회와 과학 중 2과목을 반영하며 혼합 선택이 가능합니다. 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.cku.ac.kr/bbs/iphak/1059/145995/download.do#page=65","sourceSha256":"dde1b4bf655e36288671c5a557baf1442f480232215c700c9bc9a96a499b7b86","page":65,"evidenceSha256":"3184751edaecf8506ba95444d9114282e5c9898d3941e83619d0a207f4993c6b","old":"2합 9","before":"APPLIED"},"o9335a2f1e318d5":{"key":["건양대",2026,"의학과","교과(농어촌)"],"short":"3합 6","detail":"국어, 수학, 영어, 과학탐구 중 3개 영역 등급 합 6 이내. 과학탐구는 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241471&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000054&searchSyr=2026","sourceSha256":"30601ac008629e57535d11c759f815bf74753b2e865214d841ef6e62f50e496f","page":39,"evidenceSha256":"38293a531cce649feac743a31de48f56d4424cefa344a48365cb36f34b99a2e8","old":"미적용","before":"NOT_APPLIED"},"oda0d4af89e8d9f":{"key":["연세대(미)",2026,"의예과","교과(교과우수-추천)"],"short":"4합 6","detail":"국어, 수학(미적분 또는 기하), 영어, 과탐 1, 과탐 2 중 4개 영역 등급 합 6 이내. 영어 2등급 이내, 한국사 4등급 이내. 과탐은 동일 과목 Ⅰ과 Ⅱ 동시 선택 불가.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242044&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000150&searchSyr=2026","sourceSha256":"a808b6dd515a05933582439e6695fc0086e4cf98019a5e55753462ed4a3b13ce","page":27,"evidenceSha256":"9a0d8ce102ca71591299f4f31655c6e448bdf9747bd6f1823716a720376625f6","old":"미적용","before":"NOT_APPLIED"},"o4db7ce7fbd4f0b":{"key":["연세대(미)",2026,"의예과","교과(교과우수)"],"short":"4합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과탐 1, 과탐 2 중 4개 영역 등급 합 5 이내. 영어 2등급 이내, 한국사 4등급 이내. 과탐은 동일 과목 Ⅰ과 Ⅱ 동시 선택 불가.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242044&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000150&searchSyr=2026","sourceSha256":"a808b6dd515a05933582439e6695fc0086e4cf98019a5e55753462ed4a3b13ce","page":30,"evidenceSha256":"2acd77b6d250f427bccc49a38a87aa03d05caf2eb8eb6b34ece3dd912920a6a9","old":"미적용","before":"NOT_APPLIED"},"odbe7ec7cb601fc":{"key":["연세대(미)",2026,"의예과","종합(강원-한마음)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 중 수학 포함 3개 영역 등급 합 5 이내. 과탐 2과목 평균은 절삭 및 반올림 없이 반영하며 동일 과목 Ⅰ과 Ⅱ 동시 선택 불가.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242044&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000150&searchSyr=2026","sourceSha256":"a808b6dd515a05933582439e6695fc0086e4cf98019a5e55753462ed4a3b13ce","page":36,"evidenceSha256":"99cac6d3bf26247f77a8140812abcda36c8645aa7631cdf7fe26cfe89ab54c8a","old":"미적용","before":"NOT_APPLIED"},"o7c278b2c4a8078":{"key":["강원대",2026,"의예과","종합(지역인재면접)"],"short":"3합 7","detail":"국어, 수학, 영어, 과학탐구 1과목 중 수학과 과학탐구를 포함해 3개 영역 등급 합 7 이내. 한국사 응시 필수.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242775&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000003&searchSyr=2026","sourceSha256":"1323ff6d393f27ecc6e79aa2b9196c44efc41e644cd5df03bf1dbaed22e2bd41","page":28,"evidenceSha256":"84ed67914b415e942dbbf0c7fb12e6ac6ea1e97d9491a0753bbb18f8cc72d00a","old":"미적용","before":"NOT_APPLIED"},"o24ec8ce0a7940d":{"key":["강원대",2026,"의예과","교과(지역교과)"],"short":"3합 6","detail":"국어, 수학, 영어, 과학탐구 1과목 중 수학과 과학탐구를 포함해 3개 영역 등급 합 6 이내. 한국사 응시 필수.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000242775&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000003&searchSyr=2026","sourceSha256":"1323ff6d393f27ecc6e79aa2b9196c44efc41e644cd5df03bf1dbaed22e2bd41","page":40,"evidenceSha256":"6193059339290c0c9ff7feb6d71409ccf67ec7782c6558a6f8706748755356d8","old":"적용","before":"APPLIED"},"o6ab69cf25cd7e8":{"key":["한림대",2026,"의학과","종합(지역인재)"],"short":"3합 4","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구(2과목 평균) 중 3개 영역 등급 합 4 이내. 영어를 반영할 때에는 영어 1등급 필수.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000240271&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000198&searchSyr=2026","sourceSha256":"dcee76d0a58bc07f6861ef4445e0de989e46388fc7c381f7a77882ed8761061f","page":29,"evidenceSha256":"a4ebd617cd54782bb3199653293edea56afaf696b3d524a05a02dc05b10fc32c","old":"미적용","before":"NOT_APPLIED"},"ob58875f3e35a8f":{"key":["한림대",2026,"의학과","종합(학교생활우수)"],"short":"3합 4","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구(2과목 평균) 중 3개 영역 등급 합 4 이내. 영어를 반영할 때에는 영어 1등급 필수.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000240271&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000198&searchSyr=2026","sourceSha256":"dcee76d0a58bc07f6861ef4445e0de989e46388fc7c381f7a77882ed8761061f","page":27,"evidenceSha256":"efdfc6366c1a06b916ad144fb2f53cba4eee213a9f4e939a84873a1a58def50d","old":"미적용","before":"NOT_APPLIED"},"ocfbc2e214ccf63":{"key":["고려대",2026,"의예과","종합(학업우수)"],"short":"4합 5","detail":"국어, 수학, 영어, 탐구 4개 영역 등급 합 5 이내, 한국사 4등급 이내. 탐구는 사회 또는 과학 1과목을 반영합니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000240166&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000069&searchSyr=2026","sourceSha256":"40ccc05ac30c1cee8a3677ffdad77dedf89b6e6bff81add9bc0693b809f3407e","page":24,"evidenceSha256":"e3f038674514752c752f5b5ff5c381d1ff1542340eb6bfea2fcf6c4297c6f8d7","old":"적용","before":"APPLIED"},"o35e35378c84303":{"key":["고려대",2026,"의예과","교과(학교장추천)"],"short":"4합 5","detail":"국어, 수학, 영어, 탐구 4개 영역 등급 합 5 이내, 한국사 4등급 이내. 탐구는 사회 또는 과학 1과목을 반영합니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000240166&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000069&searchSyr=2026","sourceSha256":"40ccc05ac30c1cee8a3677ffdad77dedf89b6e6bff81add9bc0693b809f3407e","page":19,"evidenceSha256":"57f7417e98015ddafb1121e6167fb6c3e5e079930612d8fdfeb87690c3c02e7c","old":"4합 5","before":"APPLIED"},"o6d2041c48f32a9":{"key":["순천향대",2026,"의예과","교과(교과우수)"],"short":"4합 6","detail":"국어, 수학, 영어, 탐구 4개 영역 등급 합 6 이내. 탐구는 사회 또는 과학 중 우수 1과목 반영. 수학이 미적분 또는 기하가 아니면 0.5등급 하향하며 반영한 탐구가 과학이 아니면 0.5등급 하향합니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000240461&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000142&searchSyr=2026","sourceSha256":"9c86b9a9b2b1f2697a18f2bee5f64048a5ac3c25055a048e2646f94f9a84955a","page":17,"evidenceSha256":"a8a06f98f6b9a94f63d85fcf117d40f50799ec79b5e251ff6201bc2b69ccf36f","old":"적용","before":"APPLIED"},"o924a9da6cd0e79":{"key":["가톨릭대",2026,"의예과","교과(지역균형)"],"short":"4합 5","detail":"국어, 수학, 영어, 과학탐구 4개 영역 등급 합 5 이내, 한국사 4등급 이내. 과탐은 서로 다른 분야의 Ⅰ과 Ⅱ 또는 Ⅱ와 Ⅱ로 응시하고 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000240729&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000046&searchSyr=2026","sourceSha256":"4a57d9f91d5e04ff4fd3abe525f41b8f77a4c8e8a6228e9c761527f72cd2acc1","page":5,"evidenceSha256":"98407b51f2b380c78594c2171abee8ad84467ac90af9fccc939c51c510b2625d","old":"적용","before":"APPLIED"},"oc30fb94b7e0b8a":{"key":["전북대",2026,"의예과","교과(일반)"],"short":"4합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 4개 영역 등급 합 5 이내. 과탐은 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241361&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000025&searchSyr=2026","sourceSha256":"2a59e10941ab9a7db183431f625016dfa9ed7e661a15ab3d5bbcd9d0969f5af5","page":10,"evidenceSha256":"2771667bf08cc487d01e6f41b4fc81124a661bfa80a6462cbfdb0c3fcbe022d0","old":"적용","before":"APPLIED"},"o7e1ccb31d13850":{"key":["전북대",2026,"의예과","교과(일반학생)"],"short":"4합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 4개 영역 등급 합 5 이내. 과탐은 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241361&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000025&searchSyr=2026","sourceSha256":"2a59e10941ab9a7db183431f625016dfa9ed7e661a15ab3d5bbcd9d0969f5af5","page":10,"evidenceSha256":"dd11a8c82a6d72b7bc46b4a962e729074f5b6a0bcf02cecee72790fdcb0174e4","old":"적용","before":"APPLIED"},"oa3f49ccedafc50":{"key":["전북대",2026,"의예과","종합(큰사람)"],"short":"4합 6","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 4개 영역 등급 합 6 이내. 과탐은 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241361&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000025&searchSyr=2026","sourceSha256":"2a59e10941ab9a7db183431f625016dfa9ed7e661a15ab3d5bbcd9d0969f5af5","page":22,"evidenceSha256":"0b083bd97ee520b973206a997f324069c88025e9da0e7968cfd7120e0b6cebf5","old":"적용","before":"APPLIED"},"o26aa317985cb26":{"key":["조선대",2026,"의예과","교과(일반전형)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 1과목에 모두 응시하고 수학을 포함한 3개 영역 등급 합 5 이내.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241125&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000172&searchSyr=2026","sourceSha256":"bded6137e4f1572e05892c3d75e19e28bbac12588ac9cca1161824381ca5e62e","page":7,"evidenceSha256":"1473df0c1f594a356faad5da0b641038e34d38aa585f4d997797f85851f94387","old":"적용","before":"APPLIED"},"obd4d07b3908bdc":{"key":["조선대",2026,"의예과","교과(지역인재)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 1과목에 모두 응시하고 수학을 포함한 3개 영역 등급 합 5 이내.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241125&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000172&searchSyr=2026","sourceSha256":"bded6137e4f1572e05892c3d75e19e28bbac12588ac9cca1161824381ca5e62e","page":7,"evidenceSha256":"7c2cd28f287549eb4782b4a5becc46b1799f00e95d6ee632d7eb62a975a398c2","old":"적용","before":"APPLIED"},"oa5192d135f9792":{"key":["조선대",2026,"의예과","종합(면접전형)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 1과목에 모두 응시하고 수학을 포함한 3개 영역 등급 합 5 이내.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241125&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000172&searchSyr=2026","sourceSha256":"bded6137e4f1572e05892c3d75e19e28bbac12588ac9cca1161824381ca5e62e","page":7,"evidenceSha256":"88f6795df83d2c22d27690410a75beedd72115797eab07df2c52e0191d1ddea3","old":"적용","before":"APPLIED"},"o823ba28c82f1b1":{"key":["조선대",2026,"의예과","종합(서류전형)"],"short":"3합 5","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 1과목에 모두 응시하고 수학을 포함한 3개 영역 등급 합 5 이내.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241125&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000172&searchSyr=2026","sourceSha256":"bded6137e4f1572e05892c3d75e19e28bbac12588ac9cca1161824381ca5e62e","page":7,"evidenceSha256":"3c3eab4f42427750906918bde263e8137bd928738572376e9d6002a3af3001b1","old":"적용","before":"APPLIED"},"oe14251506c35c6":{"key":["조선대",2026,"의예과","교과(지역기균)"],"short":"3합 6","detail":"국어, 수학(미적분 또는 기하), 영어, 과학탐구 1과목에 모두 응시하고 수학을 포함한 3개 영역 등급 합 6 이내.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241125&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000172&searchSyr=2026","sourceSha256":"bded6137e4f1572e05892c3d75e19e28bbac12588ac9cca1161824381ca5e62e","page":7,"evidenceSha256":"2499ecc466483071e91708f5de48adc67007a84cf3ab7f988407b52d26f53f77","old":"적용","before":"APPLIED"},"o756aed34e73fba":{"key":["을지대",2026,"의예과","교과(지역의료-일반)"],"short":"3합 5","detail":"국어, 수학, 영어, 과학탐구 중 과학탐구 포함 3개 영역 등급 합 5 이내. 과탐은 생명과학 Ⅰ 또는 Ⅱ가 포함된 2과목 평균이며 소수점 절사 없이 반영합니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241113&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000161&searchSyr=2026","sourceSha256":"a024cf27b490832d3fdd6a060b7ed9adc4bb2654dc3433078a11bc6dbbc6b825","page":57,"evidenceSha256":"0bbc7bc5c0c4ad0eddb7d7f36dd2d164546b51596a246d71b3c3652011c05c49","old":"적용","before":"APPLIED"},"oa4c7e82a43f2bd":{"key":["을지대",2026,"의예과","교과(지역균형)"],"short":"3합 5","detail":"국어, 수학, 영어, 과학탐구 중 과학탐구 포함 3개 영역 등급 합 5 이내. 과탐은 생명과학 Ⅰ 또는 Ⅱ가 포함된 2과목 평균이며 소수점 절사 없이 반영합니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241113&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000161&searchSyr=2026","sourceSha256":"a024cf27b490832d3fdd6a060b7ed9adc4bb2654dc3433078a11bc6dbbc6b825","page":57,"evidenceSha256":"9a34be8954b57420f2adb0bcdc269a6b9497d94cd9901d77707b88d5f836d7bc","old":"3합 5","before":"APPLIED"},"o6e0cb98ef0309d":{"key":["건국대(글)",2026,"의예과","교과(지역인재-충북)"],"short":"3합 4","detail":"국어, 수학, 영어, 과학탐구 중 상위 3개 영역 등급 합 4 이내, 한국사 4등급 이내. 과탐은 1과목을 반영합니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241748&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000053&searchSyr=2026","sourceSha256":"2c3ee2c908716eb54f38aac6b6b9f275644b388da9bc196de6b8f2a1bc33fe04","page":22,"evidenceSha256":"92e04cbb58f9f6c636380d9c96a79fcbdc546ddc44f49aefd62015affa1628a0","old":"3합 5","before":"APPLIED"},"o4cb2b7f581ca14":{"key":["계명대",2026,"의예과","교과(지역기균)"],"short":"3합 5","detail":"국어, 수학, 영어, 탐구 1과목 중 수학 포함 3개 영역 등급 합 5 이내. 수학은 미적분 또는 기하, 과학탐구 2과목 필수 응시.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241838&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000068&searchSyr=2026","sourceSha256":"016e1203fc462fffbbded2bec91691666b495edaf45a00fb67c8a3aa339a628b","page":15,"evidenceSha256":"17f32c00d86861eddff524ba6928c3ec7204e2f04e07d7dd7af5e24c5c7ea194","old":"3합 4","before":"APPLIED"},"o8e2d31c66a4be6":{"key":["건국대(글)",2026,"의예과","종합(지역인재)"],"short":"3합 4","detail":"국어, 수학, 영어, 과학탐구 중 상위 3개 영역 등급 합 4 이내, 한국사 4등급 이내. 과탐은 1과목을 반영합니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241748&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000053&searchSyr=2026","sourceSha256":"2c3ee2c908716eb54f38aac6b6b9f275644b388da9bc196de6b8f2a1bc33fe04","page":18,"evidenceSha256":"3b80c09cb1cc976f03f6825029102f4f5dc791bfd1b2e1ad6fe2926f19769f04","old":"3합 5","before":"APPLIED"},"o978c25e69cc369":{"key":["건국대(글)",2026,"의예과","종합(Cogito자기추천)"],"short":"3합 4","detail":"국어, 수학, 영어, 과학탐구 중 상위 3개 영역 등급 합 4 이내, 한국사 4등급 이내. 과탐은 2과목 평균에서 소수점 이하를 버립니다.","sourceUrl":"https://www.adiga.kr/cmm/com/file/fileDown.do?fileId=00000000000000241748&fileSn=1&menuId=PCUVTINF2000&downLogYn=Y&unvCd=0000053&searchSyr=2026","sourceSha256":"2c3ee2c908716eb54f38aac6b6b9f275644b388da9bc196de6b8f2a1bc33fe04","page":15,"evidenceSha256":"f0adbacce3bdf831b15f60104cc5eba84cfb8ad234469be1c91a4bdd87442aed","old":"3합 5","before":"APPLIED"}};
+const alignedNames82={"o62528ae8f8df1b":"교과(일반전형)","ofefebce0948791":"교과(일반전형)","o7e1ccb31d13850":"교과(일반학생)","oc30fb94b7e0b8a":"교과(일반학생)","o04d6599d83f1b8":"교과(일반학생)","o31b462572916d3":"교과(일반학생)","o247010febc7a4e":"교과(일반학생)","o6aff69e9801ee0":"교과(일반학생)","o0308fab9c48ee4":"교과(일반학생)","ocbf6d9a0e2b061":"교과(일반학생)","o602fa55d73ec3e":"교과(일반전형)","o611e5c0c4bfb3c":"교과(일반전형)","o372678822f8a1d":"교과(일반전형)","oee261abd6b5d21":"교과(일반전형)","o12896fbdad2422":"교과(일반학생)","obefc47340d98b5":"교과(일반학생)","o87e3cca39a393e":"교과(일반학생)","oba38763b6b379a":"교과(일반학생)","o058efa4d07f7b0":"교과(일반학생)","o2ef7e5cbd80492":"교과(일반학생)","o28b103b34f4ad7":"종합(일반학생)","o555a5ad96c0bf0":"종합(일반학생)","o4842fa50320ce2":"종합(일반학생)","o960b218e8a7512":"종합(일반학생)","o806c3fc8075de8":"종합(일반학생)","of0288071eeabba":"종합(일반학생)","o80c45ef8d9bf71":"교과(일반전형)","od5b10315594b6b":"교과(일반전형)","oc52a99b8a7b842":"종합(일반학생)","of20680b7002adc":"종합(일반학생)","o09596188ceec68":"교과(일반전형)","o3f72a2413ab42e":"교과(일반전형)","o118bbb16a141e0":"교과(일반전형)","o40515a6c7a8699":"교과(일반전형)","o2567f6a0622347":"교과(일반학생)","of692603d2c4274":"교과(일반학생)","o40b999c8516fa6":"교과(일반학생)","od791cba6fef5ea":"교과(일반학생)","o649dc0158dd309":"교과(일반학생)","od82f3215155ca9":"교과(일반학생)","o49bd0267b824f3":"교과(일반학생)","o9dc9d85f10f23b":"교과(일반학생)","ob06855a751b60c":"교과(일반학생)","odcb3543908986b":"교과(일반학생)","o1db32d80ccaad2":"교과(일반학생)","ob6e61998b8c97b":"교과(일반학생)","o49bccaf4afc464":"교과(일반학생)","o63ef08ac9b1ab9":"교과(일반학생)","o7fc210f92d116a":"교과(일반학생)","oe558b759cc881f":"교과(일반학생)","o27d0b844403b22":"교과(일반학생)","obec54811ad21a8":"교과(일반학생)","o34d2fda9ddda8f":"교과(일반학생)","oc049ebb46bece3":"교과(일반학생)","o9437648d4d1c41":"교과(일반학생)","oc88783e566bc72":"교과(일반학생)","o266609e4c0b0cb":"교과(일반학생)","ocb726ae0afb964":"교과(일반학생)","o0cb608adb22dc3":"교과(일반학생)","od7b438e62b6bc3":"교과(일반학생)","o8f46ff76beb915":"교과(일반학생)","oae77ccc71748bd":"교과(일반학생)","o419e74a1263d7a":"교과(일반전형)","o7b070462e0329c":"교과(일반전형)","o0a219dd6653b28":"교과(일반전형)","ofe4697381c4aa3":"교과(일반전형)","o423a96e833f4b9":"교과(일반전형)","oa5f65d7f76511e":"교과(일반전형)","o589fb0cc6af888":"교과(일반전형)","o7064402cbc0540":"교과(일반전형)","o8ba5d977d4e2f7":"교과(일반학생)","o95b7cf64cb4811":"교과(일반학생)","o8391689799cf28":"교과(일반학생)","oc08d2c7487755d":"교과(일반학생)","o36127dd6bd046e":"교과(일반학생)","oaaef49532797b6":"교과(일반학생)","o7e299af4b9eca8":"교과(일반전형)","oeac658ecef90c8":"교과(일반전형)","o41a82bf286c762":"교과(일반전형)","o5707863151d0b1":"교과(일반전형)","o4ba323477953f4":"교과(일반전형)","o8c7d7cd40f1aa1":"교과(일반전형)","o302de94fa7348a":"교과(일반학생)","o6edb3a40ede952":"교과(일반학생)"};
+const checkedMinima82=new WeakSet();
+function isVerifiedSource82(record){return checkedMinima82.has(record)}
+function applyVerified82(list){
+ for(let i=0;i<list.length;i++){
+  const row=list[i];if(row.source!=='official'||row.reviewed82)continue;
+  const medicine=row.university==='가톨릭관동대' && ['의학과','의예과'].includes(row.department);
+  const rule=correctedMinima82[row.id], admission=alignedNames82[row.id];
+  if(!medicine&&!rule&&!admission)continue;
+  const v={...row,reviewed82:true};
+  if(rule&&row.history[2026]){
+   const [u,y,dept,t]=rule.key;
+   if(row.university!==u||row.department!==dept||row.admission!==t||y!==2026)throw Error('모집요강 대조 키 불일치');
+   const verified={status:'적용',consolidatedDisposition:'APPLIED',short:rule.short,detail:rule.detail,criterion:rule.detail,
+    sourceUrl:rule.sourceUrl,sourceSha256:rule.sourceSha256,evidenceSha256:rule.evidenceSha256,officialPageBound:true,
+    filterEligible:true,verified82:true,qualifiers:[],reasonDisplay:'',evidenceIds:[rule.evidenceSha256],
+    evidenceRoles:['UNIVERSITY_ISSUED_EXACT_YEAR_TRACK'],page:rule.page};
+   checkedMinima82.add(verified);
+   v.minimumByYear={...row.minimumByYear,2026:verified};
+  }
+  if(medicine)v.department='의학과(의예과)';
+  if(admission){
+    v.admission=admission;
+    v.admissionByYear={...row.admissionByYear};
+    for(const year of Object.keys(row.history))v.admissionByYear[year]=+year===2026?admission:(row.admissionByYear?.[year]||row.admission);
+  }
+  list[i]=v;
+ }
+}
+function alternate82(row){
+ const c=state.filters.cutoff;
+ if(state.source!=='official'||!['50%컷','70%컷','100%컷'].includes(c))return '';
+ const yr=selectedYears().filter(y=>row.history?.[y]&&essayGradePublicationAllowed(row,y));
+ if(yr.length!==1||metricDisagreement(row,yr[0]))return '';
+ const h=row.history[yr[0]];
+ if(Number.isFinite(metricValue(h,c)))return '';
+ return publishedGradeMetrics.find(k=>Number.isFinite(metricValue(h,k)))||'';
+}
       function applyAnnualEvidence77(list) {
         refreshGrades81(list);
+        applyVerified82(list);
         linkOfficialHistory78(list);
         for(let i=0;i<list.length;i++){
           const r=list[i];
@@ -7264,6 +7369,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
         return key;
       }
       function samePublishedCohort(a,b) {
+        if(alignedNames82[a.id]&&alignedNames82[b.id]&&a.history?.[2026]&&b.history?.[2026]&&a.history[2026].quota>0&&a.history[2026].quota===b.history[2026].quota&&Math.abs(a.history[2026].competition-b.history[2026].competition)<=.0500001)return true;
         if (a.scope===b.scope && a.group===b.group) return true;
         if (a.scope===b.scope && a.track && a.track===b.track) return true;
         // A category tag may vary across sources. Split tracks stay separate unless
@@ -7429,7 +7535,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
         schoolPassOnly: false,
         expanded: new Set(),
         limits: {},
-        filters: { region:'', band:'', field:'', admission:'', minimum:'', keyword:'', cutoff:'priority', excludeRegional:false, excludeRegionalDoctor:false, excludeWomen:false }
+        filters: { region:'', band:'', field:'', admission:'', minimum:'', keyword:'', cutoff:'priority', excludeSpecial:false, excludeRegional:false, excludeRegionalDoctor:false, excludeWomen:false }
       };
 
       const draft = {
@@ -7703,13 +7809,13 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
       const criteriaStorageKey = 'haneye-five-simple-criteria-v1:' + (MOBILE ? 'mobile' : 'pc');
 
       function rememberCriteria() {
-        const {region,band,field,admission,minimum,keyword,cutoff,excludeRegional,excludeRegionalDoctor,excludeWomen}=draft.filters;
+        const {region,band,field,admission,minimum,keyword,cutoff,excludeSpecial,excludeRegional,excludeRegionalDoctor,excludeWomen}=draft.filters;
         try {
           sessionStorage.setItem(criteriaStorageKey, JSON.stringify({
             scope:draft.scope, category:draft.category, yearMode:draft.yearMode,
             universityQuery:draft.universityQuery, universityExact:draft.universityExact,
             score:draft.score, scopeChosen:viewChosen.scope, categoryChosen:viewChosen.category,
-            filters:{region,band,field,admission,minimum,keyword,cutoff,excludeRegional,excludeRegionalDoctor,excludeWomen}
+            filters:{region,band,field,admission,minimum,keyword,cutoff,excludeSpecial,excludeRegional,excludeRegionalDoctor,excludeWomen}
           }));
         } catch {}
       }
@@ -8024,11 +8130,13 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
       }
 
       function unpublishedReason(row) {
+        const alt82=alternate82(row);if(alt82)return alt82+' 제공';
         const reasons = [...new Set(selectedYears().filter(year => row.history?.[year]).map(year => historyUnpublishedReason(row.history[year], row.id, year)))];
         return reasons.length > 1 ? '학년도별 사유 확인' : reasons[0] || '공식 등급 근거 미확인';
       }
 
       function availabilityLabel(row) {
+        const alt82=alternate82(row);if(alt82)return state.filters.cutoff+' 없음';
         if(selectedYears().some(y=>metricDisagreement(row,y)))return '자료별 상이';
         const labels = selectedYears().filter(year => row.history?.[year]).map(year => historyAvailabilityLabel(row, year));
         return labels.includes('확인 필요')?'확인 필요':labels.length&&labels.every(l=>l===labels[0])?labels[0]:'연도별 상이';
@@ -8473,6 +8581,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
       }
 
       function minimumListSummaryV47(row, source, model) {
+        if(source?.verified82)return source.short;
         if (model?.disposition !== 'APPLIED') return model?.summary || model?.status || '';
         const raw = source?.criterion || source?.detail || model.displayDetail || '';
         const detail = minimumScopeV47(row,raw);
@@ -8502,7 +8611,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
     const model = assertSourceModelV26(raw);
     if (model) {
       const evidenceIds = [row.id, ...(row.lineageMemberIds || [])];
-      const sourceUrl = (raw.sourceSha256==='33c3022ef442d486d95ef3861a5889e196d946432fa1bc815a081bf5d372f3ca' || minimumExactRecordsV24.has(raw)
+      const sourceUrl = (raw.sourceSha256==='33c3022ef442d486d95ef3861a5889e196d946432fa1bc815a081bf5d372f3ca' || isVerifiedSource82(raw) || minimumExactRecordsV24.has(raw)
         || evidenceIds.some(id => minimumExactV24[id]?.[year] === raw || minimumSourceV22[id]?.[year] === raw))
         ? raw.sourceUrl : undefined;
       const summary = model.disposition === 'APPLIED'
@@ -8643,6 +8752,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
         toastTimer = setTimeout(() => $('toast').classList.remove('show'), duration);
       }
 
+      const moreRegions82=new Set(["가톨릭관동대|2021|교과(지역)","가톨릭관동대|2022|교과(지역)","강원대|2021|교과(지역)","강원대|2022|교과(지역)","강원대|2023|교과(지역교과)","강원대|2024|교과(지역교과)","강원대|2025|교과(지역교과)","강원대|2025|교과(지역기균)","강원대|2026|교과(지역교과)","건국대(글)|2022|교과(지역)","건양대|2021|교과(지역)","경남대|2021|교과(지역)","경남대|2022|교과(지역)","경북대|2021|교과(지역)","경북대|2021|종합(지역)","경북대|2022|교과(지역)","경북대|2022|종합(지역)","경북대|2024|종합(지역-학교장)","경북대|2025|종합(지역-학교장)","경북대|2026|종합(지역-학교장)","경상국립대|2021|교과(지역)","경상국립대|2022|교과(지역)","경상국립대|2022|종합(지역)","경성대|2022|교과(지역)","경성대|2024|교과(지역기균)","경성대|2025|교과(지역저소득)","경운대|2021|교과(지역)","경운대|2022|교과(지역)","경운대|2023|교과(지역교과)","경운대|2024|교과(지역교과)","경운대|2025|교과(지역교과)","경운대|2026|교과(지역교과)","경일대|2023|교과(지역면접)","계명대|2021|교과(지역)","계명대|2026|교과(지역기균)","고신대|2022|교과(지역)","광주교대|2021|종합(광주인재)","광주교대|2021|종합(전남인재)","광주교대|2022|종합(광주인재)","광주교대|2022|종합(전남인재)","광주교대|2023|종합(광주인재)","광주교대|2023|종합(전남인재)","광주교대|2024|종합(광주인재)","광주교대|2024|종합(전남인재)","광주교대|2025|종합(광주인재)","광주교대|2025|종합(전남인재)","광주교대|2026|교과(전남인재)","광주교대|2026|종합(광주인재)","광주대|2021|교과(지역)","광주대|2022|교과(지역)","광주대|2023|교과(지역학생)","국립강릉원주대|2021|교과(지역)","국립강릉원주대|2021|종합(지역)","국립강릉원주대|2022|교과(지역)","국립강릉원주대|2022|교과(지역교과)","국립강릉원주대|2022|종합(지역)","국립강릉원주대|2023|교과(지역교과)","국립강릉원주대|2024|교과(지역교과)","국립강릉원주대|2025|교과(지역교과)","국립경국대|2021|교과(지역)","국립경국대|2022|교과(지역)","국립공주대|2021|교과(지역)","국립공주대|2022|교과(지역)","국립군산대|2021|교과(지역)","국립군산대|2022|교과(지역)","국립금오공대|2022|교과(지역)","국립목포대|2021|종합(지역)","국립목포대|2022|종합(지역)","국립순천대|2021|종합(지역)","국립순천대|2022|교과(지역)","국립순천대|2023|교과(지역기균)","국립순천대|2024|교과(지역기균)","국립순천대|2026|교과(지역기균)","국립창원대|2021|교과(지역)","국립창원대|2022|교과(지역)","국립한국교통대|2021|교과(지역)","국립한국교통대|2022|교과(지역)","국립한국해양대|2021|종합(지역)","국립한국해양대|2022|종합(지역)","국립한국해양대|2023|종합(지역)","국립한국해양대|2024|종합(지역)","국립한밭대|2021|교과(지역)","국립한밭대|2021|종합(지역)","국립한밭대|2022|교과(지역)","국립한밭대|2022|종합(지역)","김천대|2022|교과(지역)","나사렛대|2021|교과(글로컬지역I)","나사렛대|2022|교과(글로컬지역I)","남서울대|2022|교과(지역)","남서울대|2026|교과(지역)","대구가톨릭대|2021|교과(지역)","대구가톨릭대|2022|교과(지역)","대구교대|2021|종합(지역)","대구교대|2022|종합(지역)","대구교대|2023|종합(지역)","대구교대|2024|종합(지역)","대구교대|2025|종합(경북인재)","대구교대|2025|종합(대구인재)","대구교대|2026|종합(경북인재)","대구교대|2026|종합(대구인재)","대구대|2021|교과(지역)","대구대|2022|교과(지역)","대구한의대|2022|종합(지역)","대구한의대|2023|교과(지역기균)","대전대|2021|종합(지역)","대전대|2022|종합(지역)","동국대(W)|2021|종합(지역)","동국대(W)|2022|종합(지역)","동국대(W)|2024|교과(지역기균1)","동신대|2021|교과(지역)","동신대|2022|교과(지역)","동신대|2025|교과(지역기균)","동아대|2021|교과(지역)","동아대|2022|교과(지역)","동아대|2022|종합(지역)","동양대|2021|교과(지역)","동양대|2022|교과(지역)","동의대|2021|교과(지역)","동의대|2021|종합(지역)","동의대|2022|교과(지역)","동의대|2022|종합(지역)","목원대|2021|교과(지역)","목원대|2022|교과(지역)","목포가톨릭대|2021|교과(지역)","목포가톨릭대|2022|교과(지역)","배재대|2022|교과(지역)","백석대|2021|교과(지역)","백석대|2022|교과(지역)","백석대|2026|교과(지역기균)","부산가톨릭대|2021|종합(지역)","부산가톨릭대|2022|종합(지역)","부산교대|2021|종합(지역)","부산교대|2022|종합(지역)","부산대|2021|교과(지역)","부산대|2021|종합(지역)","부산대|2022|교과(지역)","부산대|2022|종합(지역)","상지대|2021|교과(지역)","상지대|2023|교과(강원인재)","상지대|2023|종합(강원인재)","서원대|2022|교과(지역)","선문대|2021|교과(지역)","선문대|2022|교과(지역)","세명대|2021|교과(지역)","세명대|2022|교과(지역)","세명대|2025|교과(지역기균)","세한대|2022|교과(지역)","순천향대|2021|교과(지역)","순천향대|2022|교과(지역)","순천향대|2022|종합(지역)","순천향대|2025|종합(지역기균)","신경주대|2022|교과(지역)","연세대(미)|2021|종합(강원인재)","영남대|2021|교과(지역)","영남대|2022|교과(지역)","영남대|2025|종합(지역-의약학)","영남대|2026|교과(지역기균-의약학)","영남대|2026|종합(지역-의약학)","우석대|2022|교과(지역(인문))","우석대|2022|교과(지역)","우석대|2025|교과(지역기균)","울산대|2025|교과(지역교과)","울산대|2026|교과(지역교과)","원광대|2023|종합(지역-호남)","원광대|2024|종합(지역-호남)","원광대|2025|교과(지역-전북)","원광대|2025|교과(지역-호남)","원광대|2026|종합(지역기균)","을지대|2021|교과(지역의료)","을지대|2024|교과(지역의료-일반)","을지대|2025|교과(지역의료-일반)","인제대|2021|교과(지역)","인제대|2022|교과(지역)","인제대|2025|교과(지역기균)","전남대(여)|2021|교과(지역)","전남대(여)|2022|교과(지역)","전남대|2021|교과(지역)","전남대|2021|종합(지역)","전남대|2022|교과(지역)","전남대|2025|교과(지역기균)","전북대|2021|교과(지역)","전북대|2022|교과(지역)","전북대|2023|교과(지역기균)","전북대|2024|교과(지역1호남)","전북대|2024|교과(지역2전북)","전주교대|2021|종합(지역)","전주교대|2022|종합(지역)","전주대|2022|교과(지역)","제주대|2021|교과(지역)","제주대|2022|교과(지역)","제주대|2025|종합(지역기균)","조선대|2022|종합(지역)","조선대|2025|교과(지역기균)","중부대|2021|교과(지역)","중부대|2022|교과(지역)","진주교대|2021|종합(지역)","진주교대|2022|종합(지역)","청주교대|2021|종합(지역)","청주교대|2022|종합(지역)","청주대|2021|교과(지역)","청주대|2022|교과(지역)","초당대|2021|교과(지역)","초당대|2022|교과(지역)","춘천교대|2021|종합(강원교육인재)","춘천교대|2022|종합(강원교육인재)","춘천교대|2023|종합(강원교육)","춘천교대|2025|종합(강원교육)","춘천교대|2026|종합(강원교육)","충남대|2025|교과(지역기균)","충남대|2026|교과(지역)","충북대|2021|교과(지역)","충북대|2022|교과(지역)","충북대|2025|교과(지역기균)","한국기술교육대|2021|종합(지역)","한국기술교육대|2022|종합(지역)","한국기술교육대|2023|종합(지역)","한남대|2021|교과(지역)","한남대|2021|종합(지역)","한남대|2022|교과(지역)","한남대|2022|종합(지역)","한동대|2022|교과(지역)","한림대|2021|교과(지역)","한림대|2021|종합(지역)","한림대|2022|교과(지역)","한림대|2022|종합(지역)","한림대|2025|교과(지역기균)","한림대|2025|교과(지역특별기균)","호서대|2021|교과(지역)","호서대|2022|교과(지역)","호원대|2021|교과(지역)","호원대|2022|교과(지역)"]);
       const REGIONAL_TALENT_ALIASES_V48 = [
         { university:'원광대', years:[2023,2024,2025,2026], admissions:['종합(지역-전북)'] },
         { university:'원광대', years:[2023,2024], admissions:['종합(지역-광주전남)'] },
@@ -8685,6 +8795,9 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
       function regionalTalentEligibilityV48(row, year) {
         if (!row || regionalDoctorEligibilityV48(row,year)) return false;
         const admission = regionalAdmissionForYearV48(row, year);
+        if (/지역균형|지역추천인재/.test(admission))return false;
+        if (moreRegions82.has([row.university,year,admission].join('|')))return true;
+        if (row.source==='school' && ((row.university==='광주대'&&admission==='지역학생')||(row.university==='동신대'&&admission==='지역학생전형')||(row.university==='국립강릉원주대(원주)'&&admission==='지역교과')))return true;
         const boundKey = regionalAdmissionKeyV54(row.university, year, admission);
         if (verifiedRegionalTalentKeysV54.has(row.source + '\u0000' + boundKey)) return true;
         const annual = row.regionalTalentEligibilityByYear;
@@ -8698,13 +8811,28 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
         return admission.includes('지역인재') || regionalTalentAliasKeysV48.has(boundKey);
       }
 
+      
+// The search policy intentionally retains school recommendations and regional balance.
+function specialEligibility82(row,year) {
+  if (!row) return false;
+  const name=regionalAdmissionForYearV48(row,year);
+  if (regionalDoctorEligibilityV48(row,year) || regionalTalentEligibilityV48(row,year)) return true;
+  if (/지역균형|지역추천인재|학교장추천|학교추천|고교장추천|고교추천|교과균형/.test(name)) return false;
+  const label=name.replace(/[()[\]_\s/,-]/gu,'');
+  return /농어촌|농산어촌|농어업인|서해5도|도서벽지|만학|성인학습|성인재직|평생학습|평생교육대상|재직자|재직근로자|산업체위탁|특성화고|전문계고|실업계고|특수교육대상|장애인|장애학생|장애우|교육기회배려|사회적?배려|배려대상|사배자|사회적?기여|사회적?공헌|사회통합|사회적?취약|기회균[형등]|고른기회|기균|기초생활|수급권?자|차상위|저소득|한부모|보훈|유공자|의사상자|자립지원|자립준비|자립아동|아동복지|보호종료|소년소녀가장|탈북|새터민|북한이탈|제3국출생|재외국민|전교육과정해외|외국인|다문화|다자녀|검정고시출신|대안학교|특기자|특별전형|정원외|SW특별|신학특별|국방시스템공학특별|항공시스템공학특별|불교추천|승려|교구장추천|교역자|교회추천|목회자추천|목사추천|기독교|선교사자녀|기독학생|기독교지도자|가톨릭지도자|영농창업/.test(label)
+    || (row.university==='성균관대' && label.includes('이웃사랑'))
+    || (row.university==='수원대' && label.includes('고운사회'))
+    || (row.university==='연세대(미)' && label.includes('강원한마음'));
+}
+
       function excludedAdmissionYearV48(row, year, filters) {
-        return (filters.excludeRegional && regionalTalentEligibilityV48(row,year))
-          || (filters.excludeRegionalDoctor && regionalDoctorEligibilityV48(row,year));
+        return (filters.excludeSpecial && specialEligibility82(row,year))
+          || (filters.excludeRegional && regionalTalentEligibilityV48(row,year))
+          || (filters.excludeRegionalDoctor && regionalDoctorEligibilityV48(row,year)) || false;
       }
 
       function eligibleAdmissionViewV48(row, years, filters) {
-        if (!filters.excludeRegional && !filters.excludeRegionalDoctor) return row;
+        if (!filters.excludeSpecial && !filters.excludeRegional && !filters.excludeRegionalDoctor) return row;
         const excluded = years.filter(year => Object.hasOwn(row.history,year) && excludedAdmissionYearV48(row,year,filters));
         if (excluded.length === 0) return row;
         const history = { ...row.history };
@@ -8742,7 +8870,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
           if (keywordNeedle && !keywordTextV48(row).includes(keywordNeedle)) return false;
           return true;
         });
-        const filtered = f.excludeRegional || f.excludeRegionalDoctor
+        const filtered = f.excludeSpecial || f.excludeRegional || f.excludeRegionalDoctor
           ? matched.map(row => eligibleAdmissionViewV48(row,selectedYearValues,f)).filter(Boolean) : matched;
         if (state.source === 'official') {
           const consolidated = consolidateOfficialRows(filtered);
@@ -9239,7 +9367,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
       const filterControls = {
         region: $('filterRegion'), band: $('filterBand'), field: $('filterField'),
         admission: $('filterAdmission'), minimum: $('filterMinimum'), keyword: $('filterKeyword'),
-        excludeRegional: $('excludeRegional'), excludeRegionalDoctor: $('excludeRegionalDoctor'), excludeWomen: $('excludeWomen')
+        excludeSpecial: $('excludeSpecial'), excludeRegional: $('excludeRegional'), excludeRegionalDoctor: $('excludeRegionalDoctor'), excludeWomen: $('excludeWomen')
       };
 
       let pendingCutoff = 'priority';
@@ -9269,6 +9397,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
           minimum: filterControls.minimum.value,
           keyword: filterControls.keyword.value.trim(),
           cutoff: pendingCutoff,
+          excludeSpecial: filterControls.excludeSpecial.checked,
           excludeRegional: filterControls.excludeRegional.checked,
           excludeRegionalDoctor: !filterControls.excludeRegionalDoctor.disabled && filterControls.excludeRegionalDoctor.checked,
           excludeWomen: filterControls.excludeWomen.checked
@@ -9279,7 +9408,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
         const f = draft.filters;
         const cutoffLabel = f.cutoff === 'priority' ? '' : f.cutoff;
         const fieldFilterLabel = f.field ? $('filterField').selectedOptions[0]?.textContent : '';
-        const labels = [f.region, f.band, fieldFilterLabel, displayAdmissionLabel(f.admission), f.minimum && `최저 ${f.minimum}`, cutoffLabel, f.keyword && `“${f.keyword}”`, f.excludeRegional && '지역인재 제외', f.excludeRegionalDoctor && '지역의사제 제외', f.excludeWomen && '여대 제외'].filter(Boolean);
+        const labels = [f.region, f.band, fieldFilterLabel, displayAdmissionLabel(f.admission), f.minimum && `최저 ${f.minimum}`, cutoffLabel, f.keyword && `“${f.keyword}”`, f.excludeSpecial && '특별전형 제외', f.excludeRegional && '지역인재 제외', f.excludeRegionalDoctor && '지역의사제 제외', f.excludeWomen && '여대 제외'].filter(Boolean);
         $('filterCount').textContent = labels.length;
         $('filterCount').classList.toggle('show', labels.length > 0);
         const activeFilters = $('activeFilters');
@@ -9320,7 +9449,7 @@ const lineageFold = value => lineagePart(value).toLocaleLowerCase('ko').replace(
         draft.universityQuery = '';
         draft.universityExact = false;
         draft.schoolPassOnly = false;
-        draft.filters = { region:'', band:'', field:'', admission:'', minimum:'', keyword:'', cutoff:'priority', excludeRegional:false, excludeRegionalDoctor:false, excludeWomen:false };
+        draft.filters = { region:'', band:'', field:'', admission:'', minimum:'', keyword:'', cutoff:'priority', excludeSpecial:false, excludeRegional:false, excludeRegionalDoctor:false, excludeWomen:false };
         $('yearPicker').value = '2026';
         $('universitySearch').value = '';
         $('universityClear').classList.remove('show');
