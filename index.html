@@ -6784,6 +6784,126 @@ body.mobile-edition #appHome.app[data-simple-dashboard] {
   max-width:none;
 }
 </style>
+<style id="simple-search-86">
+ #universitySearch::-webkit-calendar-picker-indicator { display:none!important; }
+ #universitySearch::-webkit-search-cancel-button { appearance:none!important; }
+ body #appHome[data-simple-dashboard] .header-tools #universityExact .exact-label { white-space:nowrap!important; }
+ body #appHome[data-simple-dashboard] .header-tools #universitySearch { min-width:0!important; text-overflow:ellipsis; }
+ body #appHome[data-simple-dashboard] #activeFilters[hidden] { display:none!important; }
+ </style>
+<style id="nav86">
+body #appHome[data-simple-dashboard] .university-search #universityClear.show{
+  position:absolute!important;z-index:5!important;pointer-events:auto!important;
+}
+body #appHome[data-simple-dashboard] .university-search #universityClear.show:hover{background:#346580!important}
+@media (min-width:1320px){
+ body:not(.mobile-edition) #appHome[data-sidebar-active]>.plot-legend-bar:has(.search-modes86){
+  width:100%!important;min-width:0!important;max-width:none!important;justify-self:stretch!important;
+  padding:0!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  gap:clamp(10px,1vw,18px)!important;margin:0!important;min-height:46px!important;
+ }
+ body #appHome[data-sidebar-active] #searchModes86{
+  display:flex!important;gap:14px!important;align-items:center;flex:0 0 auto;
+  margin-right:auto;text-shadow:none;min-width:0;
+ }
+ body #appHome[data-sidebar-active] #searchModes86 .category-row{
+  display:flex!important;align-items:center;gap:12px;padding:0!important;
+  margin:0!important;min-width:0;background:none!important;border:0!important
+ }
+ body #appHome[data-sidebar-active] #searchModes86 .scope-label{
+  font-size:13px!important;display:block!important;color:#f2fbff!important;
+  text-shadow:0 1px 4px #091d2d;min-width:0;width:auto;padding:0 0 0 3px;
+ }
+ body #appHome[data-sidebar-active] #searchModes86 :is(.main-tabs,.category-tabs){
+  display:flex!important;align-items:center;box-sizing:border-box;gap:3px!important;
+  grid-area:auto!important;padding:3px!important;margin:0!important;border:0!important;
+  background:#102b42!important;border-radius:14px!important;box-shadow:0 2px 5px #0719251c!important;
+  width:max-content!important;min-width:0!important;max-width:none!important;height:50px!important;
+ }
+ body #appHome[data-sidebar-active] #searchModes86 :is(.main-tab,.category-tab){
+  display:flex!important;align-items:center;justify-content:center;
+  min-height:44px!important;height:44px!important;box-sizing:border-box;
+  border:0!important;border-radius:11px!important;box-shadow:none!important;
+  white-space:nowrap!important;padding:0 17px!important;
+  min-width:84px!important;width:auto!important;flex:0 0 auto!important;
+  color:#c6dae8!important;background:transparent!important;
+  font-weight:800!important;font-size:14px!important;
+ }
+ body #appHome[data-sidebar-active] #searchModes86 :is(.main-tab,.category-tab):hover{
+  background:#29455c!important;color:white!important
+ }
+ body #appHome[data-sidebar-active] #searchModes86 :is(.main-tab,.category-tab):is(.active,[aria-pressed=true],[aria-selected=true]){
+  background:#267182!important;color:white!important
+ }
+ body #appHome[data-sidebar-active] #searchModes86 :is(.main-tab,.category-tab):focus-visible{outline:2px solid #b8f2ff!important;outline-offset:-3px}
+ body #appHome[data-sidebar-active] #searchModes86 .password-required{display:none!important}
+ body:not(.mobile-edition) #appHome[data-simple-dashboard="pc"][data-sidebar-active] .dashboard-sidebar-slot>#dashboardSidebar:not(:has(>.main-tabs)){
+  --nav-row:max(52px,calc((100dvh - 74px)/6));padding-bottom:8px!important;
+ }
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar .dashboard-criteria,
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar .scope-row,
+ body:not(.mobile-edition) #appHome[data-sidebar-active] #dashboardSidebar .scope-tabs{
+  margin:0!important;gap:0!important;padding:0!important;border:0!important
+ }
+ body #appHome[data-sidebar-active] #dashboardSidebar button[data-rail-icon]{
+  position:relative!important;padding-block:0!important;
+ }
+ body #appHome[data-sidebar-active] #dashboardSidebar:not(:is(:hover,:has(:focus-visible))) button[data-rail-icon]::before{
+  transform:translateY(-10px)!important
+ }
+ body #appHome[data-sidebar-active] #dashboardSidebar:not(:is(:hover,:has(:focus-visible))) button[data-rail-icon]::after{
+  display:block!important;content:attr(data-short)!important;position:absolute!important;
+  inset:auto 0 auto 0!important;top:calc(50% + 5px)!important;width:100%!important;height:18px!important;
+  transform:none!important;opacity:1!important;color:inherit!important;background:none!important;
+  text-align:center!important;font:inherit;font-size:11.5px!important;line-height:18px!important;
+  letter-spacing:-.35px!important;font-weight:750!important;
+ }
+}
+
+
+body #appHome[data-simple-dashboard] > .results-panel {
+  --result-corner:16px;
+  border:0!important;border-radius:var(--result-corner)!important;
+  box-shadow:0 9px 26px #06162736!important;
+}
+body #appHome[data-simple-dashboard] > .results-panel > #results {
+  border-radius:inherit!important;overflow:clip!important;
+  padding:0!important;background:#0e2841!important;
+}
+body #appHome[data-simple-dashboard] #results > .group:first-child {margin-top:0!important;border-start-start-radius:var(--result-corner)!important;border-start-end-radius:var(--result-corner)!important}
+body #appHome[data-simple-dashboard] #results > .group:last-child {margin-bottom:0!important;border-end-start-radius:var(--result-corner)!important;border-end-end-radius:var(--result-corner)!important}
+body #appHome[data-simple-dashboard] .university-search,
+body #appHome[data-simple-dashboard] .university-search #universitySearch {border-radius:10px!important}
+body #appHome[data-simple-dashboard] .university-search #universitySearch:focus {
+  outline:none!important;box-shadow:inset 0 0 0 1.5px #89d8e3!important;
+}
+@media(forced-colors:active) {
+ body #appHome[data-simple-dashboard] .university-search #universitySearch:focus {outline:2px solid Highlight!important;outline-offset:-3px!important}
+}
+
+body #appHome[data-simple-dashboard] :is(.header-tools, .control-card, .topbar, #searchModes86, .dashboard-criteria) :is(.top-link, #filterToggle, .main-tab, .category-tab, #universityExact, #yearPicker, #viewReset, .score-input, #myScore, #methodList80 select, .university-search) {
+ border-radius:10px!important;
+}
+body #appHome[data-simple-dashboard]:not([data-sidebar-active]) .dashboard-criteria .scope-tab {border-radius:10px!important}
+body #appHome[data-simple-dashboard] #dashboardSidebar .scope-tabs button.scope-tab[data-rail-icon]{border-radius:0!important}
+body #appHome[data-simple-dashboard] #searchModes86 :is(.category-tab,.main-tab){border-radius:10px!important}
+body #appHome[data-simple-dashboard] #results .result-row .detail-button {border-radius:10px!important}
+@media(min-width:1320px) {
+ body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .header-tools:has(#universitySearch) .university-search-cluster {
+  padding:0 4px 0 6px!important;box-sizing:border-box!important;gap:4px!important;
+ }
+ body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .header-tools:has(#universitySearch) :is(.university-search,#universitySearch,#universityExact,#viewReset,#yearPicker,.year-picker-wrap,.header-actions) {
+   margin:0!important;border-radius:10px!important;height:44px!important;min-height:44px!important;max-height:44px!important;align-self:center!important;
+ }
+ body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .topbar:has(.top-actions) .top-actions>a.top-link[href] {
+   border-radius:10px!important;height:44px!important;min-height:44px!important;align-self:center!important;
+ }
+ body #appHome[data-simple-dashboard="pc"][data-sidebar-active] :is(.header-tools, .control-card, .topbar) {background:#102c45!important}
+ body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .header-tools:has(#universitySearch) .university-search {background:#193d57!important}
+ body #appHome[data-simple-dashboard="pc"][data-sidebar-active] .header-tools:has(#universitySearch) .university-search:focus-within {background:#244e68!important}
+}
+
+</style>
 </head>
 <body><div id="load81" class="boot81"><strong id="loadLabel81">입시결과 불러오는 중</strong><span class="line81" role="progressbar" aria-labelledby="loadLabel81"><i></i></span></div><script>(()=>{
  const box=document.getElementById('load81'),track=box.querySelector('[role=progressbar]'),title=box.querySelector('strong');
@@ -6829,13 +6949,13 @@ body.mobile-edition #appHome.app[data-simple-dashboard] {
       <div class="header-tools">
         <div class="university-search-cluster">
           <div class="university-search">
-            <label class="visually-hidden" for="universitySearch">대학교 검색</label>
+            <label class="visually-hidden" for="universitySearch">대학명 또는 학과명 검색</label>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="universitySearch" type="search" placeholder="대학교 검색" autocomplete="off" list="universityOptions">
-            <button class="university-clear" id="universityClear" type="button" aria-label="대학교 검색어 지우기">×</button>
+            <input id="universitySearch" type="search" placeholder="대학명 학과명" maxlength="200" title="예시  세종대 경영" autocomplete="off" list="universityOptions">
+            <button class="university-clear" id="universityClear" type="button" aria-label="검색어 지우기">×</button>
             <datalist id="universityOptions"></datalist>
           </div>
-          <button class="university-exact-toggle" id="universityExact" type="button" aria-pressed="false" title="켜면 입력한 대학명과 정확히 같은 대학만 표시합니다"><span class="exact-label">대학명 일치</span><span class="exact-mode" aria-hidden="true"></span></button>
+          <button class="university-exact-toggle" id="universityExact" type="button" aria-pressed="false" title="입력한 대학명과 학과명이 각각 일치하는 결과만 표시합니다"><span class="exact-label">정확히 검색</span><span class="exact-mode" aria-hidden="true"></span></button>
         </div>
         <div class="year-picker-wrap">
           <label class="visually-hidden" for="yearPicker">결과 학년도</label>
@@ -7005,7 +7125,19 @@ body.mobile-edition #appHome.app[data-simple-dashboard] {
   const rail = document.getElementById('dashboardSidebar');
   const slot = rail.parentElement;
   const wide = window.matchMedia('(min-width: 1320px)');
-  const items = ['#brandHome', '.main-tabs', '.dashboard-criteria']
+  const scopeList = app.querySelector('.scope-tabs');
+  const allScopes = scopeList.querySelector('[data-scope="integrated"]');
+  const marker = document.createComment('all scopes');
+  allScopes.before(marker);
+  const short = {integrated:'전체',medical:'의치한약수',contract:'계약학과',humanities:'인문',natural:'자연',arts:'예체능'};
+  const modes = document.createElement('div');
+  modes.id='searchModes86'; modes.className='search-modes86';
+  const legend=app.querySelector('.plot-legend-bar');
+  const context=app.querySelector('.dashboard-criteria');
+  const controls = ['.main-tabs','.category-row'].map(s=>app.querySelector(s)).filter(Boolean).map(node=>{
+    const home=document.createComment('choices');node.before(home);return {node,home};
+  });
+  const items = ['#brandHome', '.dashboard-criteria']
     .map(selector => app.querySelector(selector)).filter(Boolean)
     .map(node => {
       const home = document.createComment('desktop navigation position');
@@ -7017,7 +7149,7 @@ body.mobile-edition #appHome.app[data-simple-dashboard] {
     medical: '⚕', contract: '◇', humanities: '✎', natural: '⚛', arts: '♪', integrated: '▦',
     '교과': '▤', '학종': '◈', '기타': '⋯',
   }));
-  const nav = Array.from(app.querySelectorAll('.main-tab, .scope-tab, .category-tab')).map(button => {
+  const nav = Array.from(app.querySelectorAll('.scope-tab')).map(button => {
     const icon = icons.get(button.dataset.scope || button.dataset.category) ||
       (button === app.querySelector('.main-tab') ? '▣' : '⌂');
     const label = Array.from(button.childNodes)
@@ -7034,8 +7166,14 @@ body.mobile-edition #appHome.app[data-simple-dashboard] {
   function sync() {
     if (wide.matches) {
       for (const {node} of items) rail.append(node);
+      scopeList.prepend(allScopes);
+      for(const {node} of controls)modes.append(node);
+      legend.prepend(modes);
+      context.setAttribute('aria-label','모집단위');
+      legend.setAttribute('aria-label','전형유형과 그래프 범례');
       for (const {button, icon, label, ariaLabel} of nav) {
         button.dataset.railIcon = icon;
+        button.dataset.short=short[button.dataset.scope];
         if (!ariaLabel && label) button.setAttribute('aria-label', label);
       }
       slot.hidden = false;
@@ -7043,8 +7181,13 @@ body.mobile-edition #appHome.app[data-simple-dashboard] {
       positionRail();
     } else {
       for (const {node, home} of items) home.after(node);
+      marker.after(allScopes);
+      for (const {node,home} of controls)home.after(node);
+      modes.remove();
+      context.setAttribute('aria-label','모집단위 / 전형유형');
+      legend.setAttribute('aria-label','그래프 범례');
       for (const {button, ariaLabel} of nav) {
-        delete button.dataset.railIcon;
+        delete button.dataset.railIcon;delete button.dataset.short;
         if (ariaLabel === null) button.removeAttribute('aria-label');
       }
       app.removeAttribute('data-sidebar-active');
@@ -8122,7 +8265,7 @@ function updateAnnual84(list){
       const rowsByScopeCategory = new Map();
       const rowsByCampus = new Map();
       const rowsByCategory = new Map();
-      const keywordTextByRow = new WeakMap();
+      
 
       function indexRowV48(index, key, row) {
         const entries = index.get(key);
@@ -8161,17 +8304,79 @@ function updateAnnual84(list){
         return rowsByCategory.get(category);
       }
 
-      function keywordTextV48(row) {
-        let text = keywordTextByRow.get(row);
-        if (text === undefined) {
-          text = `${campuses.get(row.university).searchText} ${row.department}`.toLocaleLowerCase('ko');
-          const other=cohort79(row)?.search;if(other)text+=' '+other.toLocaleLowerCase('ko');
-          keywordTextByRow.set(row, text);
+      // A single field is the source of truth for the school and unit query.
+      const unitTerms86 = new Map();
+      function unitKey86(name) {
+        const raw = String(name ?? '');
+        let key = unitTerms86.get(raw);
+        if (key === undefined) {
+          key = raw.normalize('NFKC').toLowerCase().replace(/[\s\u00b7\u30fb\u318d/]+/gu, '');
+          if (unitTerms86.size < 30000) unitTerms86.set(raw, key);
         }
-        return text;
+        return key;
       }
-
-      performance.mark('haneye-index-end');
+      function matchesUnit86(row, key, exact, years) {
+        if (!key) return false;
+        const match = title => {
+          const term = unitKey86(title);
+          return exact ? term === key : term.includes(key);
+        };
+        if (match(row.department) || (row.displayTrack && match(distinctDepartment(row)))) return true;
+        const names = cohort79(row)?.history;
+        return !!names && names.some(([year,,name]) => years.includes(year) && name && match(name));
+      }
+      let cachedQuery86;
+      function splitQuery86(value) {
+        const query = String(value || '').normalize('NFKC').trim().replace(/\s+/gu, ' ');
+        if (cachedQuery86?.index === exactUniversityKeys && cachedQuery86.query === query) return cachedQuery86;
+        const set = (school, unit, joint = false) => {
+          const identity = school ? exactUniversityKey(school) : '';
+          const key = universityTextKey(school);
+          const names = key ? matchNames83(key) : new Set();
+          return cachedQuery86 = {query, index:exactUniversityKeys, school, unit, joint, names, identity, unitKey:unitKey86(unit)};
+        };
+        if (!query) return set('', '');
+        const star = query.indexOf('*');
+        if (star >= 0) {
+          const a = query.slice(0,star).trim(), b = query.slice(star+1).replaceAll('*',' ').trim();
+          return set(a,b,true);
+        }
+        const known = school => exactUniversityKeys.has(exactUniversityKey(school));
+        if (known(query)) return set(query, '');
+        // A campus or a department can itself contain spaces. Resolve the longest
+        // recognized university prefix before testing a partial campus name.
+        let partial;
+        for (let i = query.lastIndexOf(' '); i>0; i=query.lastIndexOf(' ',i-1)) {
+          const left = query.slice(0,i);
+          if (known(left)) return set(left,query.slice(i+1),true);
+          const key = universityTextKey(left);
+          if (!partial && key && matchNames83(key).size) partial = i;
+        }
+        if (partial) return set(query.slice(0,partial), query.slice(partial+1), true);
+        const key = universityTextKey(query);
+        return key && matchNames83(key).size ? set(query,'') : set('',query);
+      }
+      function searchTest86(parsed, exact, years) {
+        const {school,unitKey,identity,names,joint,query} = parsed;
+        if (!query) return null;
+        const schoolOK = exact ? row => campuses.get(row.university)?.identity===identity : row => names.has(row.university);
+        if (joint) return row => !!(school || unitKey) && (!school || schoolOK(row)) && (!unitKey || matchesUnit86(row,unitKey,exact,years));
+        if (!school) return row => matchesUnit86(row,unitKey,exact,years);
+        if (exact) return schoolOK;
+        const whole = unitKey86(query);
+        return row => schoolOK(row) || matchesUnit86(row,whole,false,years);
+      }
+      function syncUnit86() {
+        const parsed = splitQuery86(draft.universityQuery);
+        const unit = filterControls.keyword.value.trim().replace(/\s+/gu,' ');
+        if (unit !== parsed.unit) {
+          draft.universityQuery = [parsed.school,unit].filter(Boolean).join(' ');
+          $('universitySearch').value = draft.universityQuery;
+          $('universityClear').classList.toggle('show', Boolean(draft.universityQuery));
+        }
+      }
+      
+performance.mark('haneye-index-end');
       performance.measure('haneye-index', 'haneye-index-start', 'haneye-index-end');
 
       function syncDraftControls() {
@@ -8201,7 +8406,7 @@ function updateAnnual84(list){
         $('universityExact').classList.toggle('active', universityExactActive);
         $('universityExact').classList.remove('automatic');
         $('universityExact').setAttribute('aria-pressed', String(universityExactActive));
-        $('universityExact').title = '켜면 입력한 대학명과 정확히 같은 대학만 표시합니다';
+        $('universityExact').title = '입력한 대학명과 학과명이 각각 일치하는 결과만 표시합니다';
         $('cutoffField').hidden = draft.source !== 'official';
       }
 
@@ -8235,7 +8440,7 @@ function updateAnnual84(list){
         if (knownTab('.scope-tab','scope',saved.scope)) draft.scope = saved.scope;
         if (knownTab('.category-tab','category',saved.category)) draft.category = saved.category;
         if (hasOption($('yearPicker'),saved.yearMode)) draft.yearMode = saved.yearMode;
-        draft.universityQuery = typeof saved.universityQuery==='string' ? saved.universityQuery.trim().slice(0,160) : '';
+        draft.universityQuery = typeof saved.universityQuery==='string' ? saved.universityQuery.trim().slice(0,200) : '';
         draft.universityExact = saved.universityExact===true;
         draft.score = Number.isFinite(saved.score) && saved.score>=1 && saved.score<=5 ? saved.score : null;
         viewChosen.scope = saved.scopeChosen===true;
@@ -8244,7 +8449,7 @@ function updateAnnual84(list){
           const value = saved.filters?.[key];
           if (control.type === 'checkbox') draft.filters[key] = value === true;
           else if (control.options && hasOption(control,value)) draft.filters[key] = value;
-          else if (key==='keyword' && typeof value==='string') draft.filters[key] = value.trim().slice(0,240);
+          else if (key==='keyword' && typeof value==='string' && value.trim()) draft.universityQuery = [draft.universityQuery,value.trim()].filter(Boolean).join(' ').slice(0,200);
           if (control.type === 'checkbox') control.checked = draft.filters[key];
           else control.value = draft.filters[key];
         }
@@ -9356,18 +9561,12 @@ function specialEligibility82(row,year) {
 
       function* findRows83({scope,category}) {
         const f = state.filters;
-        const universityNeedle = universityTextKey(state.universityQuery);
-        const universityExactNeedle = exactUniversityKey(state.universityQuery);
-        const exactCampus = Boolean(universityExactNeedle) &&
-          (state.universityExact || exactUniversityKeys.has(universityExactNeedle));
+        const parsed = splitQuery86(state.universityQuery);
         const selectedYearValues = selectedYears();
-        const keywordNeedle = f.keyword ? f.keyword.toLocaleLowerCase('ko') : '';
-        // '통합/전 모집단위' is an all-unit view, not a literal source scope.
-        const names=!exactCampus&&universityNeedle?matchNames83(universityNeedle):null;
-        if(names && !names.size)return [];
-        const candidates = searchCandidatesV48(scope, category, exactCampus ? universityExactNeedle : null);
+        const exactCampus = !!parsed.school && state.universityExact;
+        const match = searchTest86(parsed, state.universityExact, selectedYearValues);
+        const candidates = searchCandidatesV48(scope, category, exactCampus ? parsed.identity : null);
         const matched = candidates.filter(row => {
-          if(names&&!names.has(row.university))return false;
           if (row.source !== state.source || !selectedYearValues.some(year => Boolean(row.history?.[year]))) return false;
           if (exactCampus && (row.category !== category || (scope !== 'integrated' && row.scope !== scope))) return false;
           
@@ -9383,7 +9582,7 @@ function specialEligibility82(row,year) {
           }
           if(f.admission && !cohort79(row)?.history.some(([y,t])=>selectedYearValues.includes(y)&&(f.admission==='일반'?isGeneralAdmission(t):t.includes(f.admission))) && !(f.admission==='일반' ? isGeneralAdmission(row.admission)||(isHanyangGeneral78(row)&&selectedYearValues.some(y=>y<=2024&&row.history?.[y])) : row.admission.includes(f.admission) || (officialAdmissionIdentity(row)==='한양대교과추천' && '교과(추천형)'.includes(f.admission))))return false;
           if (f.excludeWomen && /여(?:자)?대(?:학(?:교)?)?(?=$|\()/u.test(canonicalCampusDisplay(row.university))) return false;
-          if (keywordNeedle && !keywordTextV48(row).includes(keywordNeedle)) return false;
+          if (match && !match(row)) return false;
           return true;
         });
         const filtered = f.excludeSpecial || f.excludeRegional || f.excludeRegionalDoctor
@@ -9712,7 +9911,7 @@ function specialEligibility82(row,year) {
         const counts = school ? '<span class="school-count-head">지원 건수</span><span class="school-count-head">합격 건수</span>' : '';
         return '<div class="group-column-head' + (school ? ' school-column-head' : '') + '">'
           + resultHeading('campus','대학 모집단위')
-          + '<div class="axis" aria-hidden="true">' + '<span class="axis-name81">그래프</span>' + categoryLabel(group) + '</div>' + counts
+          + '<div class="axis" aria-hidden="true">' + '<span class="axis-name81">등급 비교</span>' + categoryLabel(group) + '</div>' + counts
           + resultHeading('grade','성적') + '<span class="admission-head">전형</span><span class="score-head">수능 최저</span></div>';
       }
 
@@ -9743,7 +9942,7 @@ function specialEligibility82(row,year) {
         hideMinimumOverlay();
         document.body.classList.toggle('has-score', Number.isFinite(state.score));
         document.body.classList.toggle('school-source', state.source === 'school');
-        if(searchStarted && state.source==='official' && !state.universityExact && !exactUniversityKeys.has(exactUniversityKey(state.universityQuery))){
+        if(searchStarted && state.source==='official' && !state.universityExact){
           queryInSlices83(revision,finish83);
         } else finish83(filteredRows());
         function finish83(matchedRows){
@@ -9811,8 +10010,8 @@ function specialEligibility82(row,year) {
           const alternative = state.universityQuery ? alternativeUniversityView(false) : null;
           const otherResults = alternative
             ? `<button type="button" class="more-button school-latest-year" data-university-results-view>다른 모집단위 / 전형에서 보기</button>` : '';
-          const exactHint = state.universityExact && state.universityQuery && !exactUniversityKeys.has(exactUniversityKey(state.universityQuery))
-            ? `<button type="button" class="more-button school-latest-year" data-university-partial>대학명 부분 검색</button>` : '';
+          const exactHint = state.universityExact && state.universityQuery
+            ? `<button type="button" class="more-button school-latest-year" data-university-partial>부분 일치로 검색</button>` : '';
           results.innerHTML = `<div class="empty-state"><div><strong>${emptyTitle}</strong>${emptyHelp}${yearAction}${otherResults}${exactHint}</div></div>`;
           if (dialog.open) dialog.close();
           syncResultActions();
@@ -9870,7 +10069,7 @@ function specialEligibility82(row,year) {
         if (next) {
           for (const [key, control] of Object.entries(filterControls)) {
             if (control.type === 'checkbox') control.checked = Boolean(draft.filters[key]);
-            else control.value = draft.filters[key] || '';
+            else control.value = key==='keyword' ? splitQuery86(draft.universityQuery).unit : draft.filters[key] || '';
           }
           $('filterCategory').value = draft.category;
           const available = selectedYears().some(year => year >= 2027);
@@ -9921,7 +10120,7 @@ function specialEligibility82(row,year) {
           field,
           admission: filterControls.admission.value,
           minimum: filterControls.minimum.value,
-          keyword: filterControls.keyword.value.trim(),
+          keyword: '',
           cutoff: pendingCutoff,
           excludeSpecial: filterControls.excludeSpecial.checked,
           excludeRegional: filterControls.excludeRegional.checked,
@@ -9934,7 +10133,7 @@ function specialEligibility82(row,year) {
         const f = draft.filters;
         const cutoffLabel = f.cutoff === 'priority' ? '' : f.cutoff;
         const fieldFilterLabel = f.field ? $('filterField').selectedOptions[0]?.textContent : '';
-        const labels = [f.region, f.band, fieldFilterLabel, displayAdmissionLabel(f.admission), f.minimum && `최저 ${f.minimum}`, cutoffLabel, f.keyword && `“${f.keyword}”`, f.excludeSpecial && '특별전형 제외', f.excludeRegional && '지역인재 제외', f.excludeRegionalDoctor && '지역의사제 제외', f.excludeWomen && '여대 제외'].filter(Boolean);
+        const labels = [f.region, f.band, fieldFilterLabel, displayAdmissionLabel(f.admission), f.minimum && `최저 ${f.minimum}`, cutoffLabel, f.excludeSpecial && '특별전형 제외', f.excludeRegional && '지역인재 제외', f.excludeRegionalDoctor && '지역의사제 제외', f.excludeWomen && '여대 제외'].filter(Boolean);
         $('filterCount').textContent = labels.length;
         $('filterCount').classList.toggle('show', labels.length > 0);
         const activeFilters = $('activeFilters');
@@ -9946,6 +10145,7 @@ function specialEligibility82(row,year) {
         const category = $('filterCategory').value;
         if (draft.category !== category) viewChosen.category = true;
         draft.category = category;
+        syncUnit86();
         readFilters();
         queueDraft(false);
         toggleFilters(false);
@@ -10253,7 +10453,7 @@ $('modalKicker').textContent = `${sourceLabel()} ${row.category}`;
       $('universityExact').addEventListener('click', () => {
         draft.universityExact = !draft.universityExact;
         queueDraft(false);
-        toast(draft.universityExact ? '대학명을 정확히 일치시킵니다.' : '완전한 대학명은 자동 정확일치하고, 나머지는 부분검색합니다.');
+        toast(draft.universityExact ? '정확히 검색' : '부분 일치 검색', 650);
       });
       $('universityClear').addEventListener('click', () => {
         $('universitySearch').value = '';
